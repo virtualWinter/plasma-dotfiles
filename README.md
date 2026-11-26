@@ -2,7 +2,7 @@
 
 Version-controlled copy of this KDE Plasma 6 desktop: every installed theme,
 icon and cursor pack, widget, panel layout, color scheme and terminal profile.
-Includes a restore script for a fresh machine.
+Includes a bash restore script for a fresh machine.
 
 ## What is captured
 
@@ -32,9 +32,9 @@ package — see below.
 ## Layout
 
 ```
-desktop.py      capture / install / deps tool
-files/          snapshot: config tree, data tree, panel layout
-packs/          icon and cursor themes as .tar.xz + manifest.json
+desktop.sh      capture / install / deps script (bash)
+files/          snapshot: config tree, data tree, panel layout, settings.tsv
+packs/          icon and cursor themes as .tar.xz + manifest.tsv
 ```
 
 `files/` stores `@@DATA@@` / `@@DATA_URI@@` placeholders so paths are rewritten
@@ -44,13 +44,14 @@ filled from the destination machine.
 ## Requirements on the new system
 
 ```sh
-./desktop.py deps
+./desktop.sh deps
 ```
 
 This installs `plasma-desktop`, `konsole`, `kvantum`, and — through `yay` or
 `paru` — `plasma6-applets-appgrid`. If no AUR helper is present it prints the
 package names instead. Widgets shipped in this repo (Kpple Menu, Flex Hub,
-AppBay) need no extra installation.
+AppBay) need no extra installation. `jq` is used when available to merge the
+OpenCode theme; a plain fallback runs without it.
 
 ## Restore on a new machine
 
@@ -62,8 +63,8 @@ AppBay) need no extra installation.
 ```sh
 git clone <this-repo-url> ~/plasma-dotfiles
 cd ~/plasma-dotfiles
-./desktop.py install --dry-run   # lists what will be replaced
-./desktop.py install
+./desktop.sh install --dry-run   # lists what will be replaced
+./desktop.sh install
 ```
 
 An automatic timestamped backup of everything replaced is printed and kept
@@ -74,7 +75,7 @@ If you need to run it inside a Plasma session anyway, stop the shell first:
 
 ```sh
 systemctl --user stop plasma-plasmashell.service
-./desktop.py install
+./desktop.sh install
 systemctl --user start plasma-plasmashell.service
 ```
 
@@ -85,7 +86,7 @@ colors, icons, Konsole, GTK, Kvantum or OpenCode themes):
 
 ```sh
 cd ~/plasma-dotfiles
-./desktop.py capture
+./desktop.sh capture
 git add -A
 git commit -m "Update desktop snapshot"
 ```
