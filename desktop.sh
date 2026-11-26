@@ -196,6 +196,21 @@ capture() {
     fi
   fi
 
+  # Vencord themes are plain CSS; plugin settings stay out of the snapshot.
+  if [[ -d $cfg/Vencord/themes ]]; then
+    mkdir -p "$stage/files/config/Vencord/themes"
+    cp -a "$cfg/Vencord/themes/." "$stage/files/config/Vencord/themes/"
+  fi
+  if [[ -f $cfg/Vencord/settings/settings.json ]]; then
+    if command -v jq >/dev/null; then
+      jq '{enabledThemes, nativeTitleBar, frameless, transparent,
+        windowsMaterial, disableMinSize}' \
+        "$cfg/Vencord/settings/settings.json" > "$stage/files/vencord.json"
+    else
+      printf 'warning: jq not found; Vencord theme settings not captured\n' >&2
+    fi
+  fi
+
   capture_settings "$stage/files/settings.tsv"
 
   local zen
@@ -298,6 +313,23 @@ restore_cli() {
   fi
 }
 
+restore_vencord() {
+  local settings=$cfg/Vencord/settings/settings.json saved=$files/vencord.json
+  [[ -f $saved ]] || return 0
+  if ! command -v jq >/dev/null; then
+    printf 'note: jq not found; enable the Vencord theme and window options manually.\n'
+    return 0
+  fi
+  mkdir -p "$(dirname "$settings")"
+  if [[ -f $settings ]]; then
+    backup_path "$settings" "$cfg" config
+    jq --slurpfile v "$saved" '. * $v[0]' "$settings" > "$settings.tmp"
+    mv "$settings.tmp" "$settings"
+  else
+    jq '.' "$saved" > "$settings"
+  fi
+}
+
 missing_widgets() {
   [[ -f $files/$layout ]] || return 0
   local plugins plugin root missing=()
@@ -368,6 +400,7 @@ install_all() {
   printf '%s\n' "$text" > "$cfg/$layout"
 
   restore_cli
+  restore_vencord
 
   local zen
   if zen=$(zen_profile); then

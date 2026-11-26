@@ -1,0 +1,10 @@
+{
+  "enabledThemes": [
+    "plasma-dark.theme.css"
+  ],
+  "nativeTitleBar": true,
+  "frameless": false,
+  "transparent": false,
+  "windowsMaterial": "none",
+  "disableMinSize": false
+}

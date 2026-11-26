@@ -1,0 +1,220 @@
+/**
+ * @name Plasma Dark Teal
+ * @author vWinter
+ * @version 1.0.0
+ * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
+ */
+
+:root,
+.theme-dark,
+.theme-light {
+  color-scheme: dark;
+
+  /* Legacy Discord colour tokens */
+  --background-primary: #101010;
+  --background-primary-alt: #0d0d0d;
+  --background-secondary: #161616;
+  --background-secondary-alt: #101010;
+  --background-tertiary: #0b0b0b;
+  --background-accent: #0097a7;
+  --background-floating: #1a1a1a;
+  --background-nested-floating: #1a1a1a;
+  --background-mobile-primary: #101010;
+  --background-mobile-secondary: #161616;
+  --background-modifier-hover: rgba(255, 255, 255, 0.04);
+  --background-modifier-active: rgba(255, 255, 255, 0.07);
+  --background-modifier-selected: rgba(0, 151, 167, 0.18);
+  --background-modifier-accent: rgba(255, 255, 255, 0.07);
+
+  /* Current Discord design tokens */
+  --background-base-lowest: #0b0b0b;
+  --background-base-low: #101010;
+  --background-base: #161616;
+  --background-surface-high: #1a1a1a;
+  --background-surface-higher: #1f1f1f;
+  --background-surface-highest: #242424;
+  --background-mod-subtle: rgba(255, 255, 255, 0.04);
+  --background-mod-normal: rgba(255, 255, 255, 0.07);
+  --background-mod-strong: rgba(255, 255, 255, 0.10);
+
+  /* Text */
+  --text-normal: #dfdfdf;
+  --text-default: #dfdfdf;
+  --text-muted: #929292;
+  --text-subtle: #929292;
+  --text-strong: #ffffff;
+  --text-link: #4dd0e1;
+  --header-primary: #ffffff;
+  --header-secondary: #b3b3b3;
+  --interactive-normal: #b8b8b8;
+  --interactive-hover: #dfdfdf;
+  --interactive-active: #ffffff;
+  --interactive-muted: #5c5c5c;
+  --channels-default: #9a9a9a;
+  --channel-icon: #9a9a9a;
+  --channeltextarea-background: #1a1a1a;
+
+  /* Accent */
+  --brand-experiment: #0097a7;
+  --brand-experiment-560: #00838f;
+  --brand-experiment-600: #006f78;
+  --brand-360: #4dd0e1;
+  --brand-400: #26c6da;
+  --brand-430: #00bcd4;
+  --brand-500: #0097a7;
+  --brand-560: #00838f;
+  --brand-600: #006f78;
+  --brand-color: #0097a7;
+  --brand-hover: #00838f;
+  --brand-active: #006f78;
+  --button-filled-brand-background: #0097a7;
+  --button-filled-brand-background-hover: #00838f;
+  --button-filled-brand-background-active: #006f78;
+  --button-filled-brand-text: #ffffff;
+  --button-filled-brand-border: transparent;
+  --button-outline-brand-text: #4dd0e1;
+  --button-outline-brand-border: #0097a7;
+  --button-outline-brand-background-hover: rgba(0, 151, 167, 0.12);
+  --control-brand-foreground: #4dd0e1;
+  --control-brand-foreground-new: #4dd0e1;
+  --text-brand: #4dd0e1;
+  --bg-mod-subtle: rgba(255, 255, 255, 0.04);
+  --bg-mod-strong: rgba(255, 255, 255, 0.08);
+  --bg-surface-overlay: #1a1a1a;
+  --bg-surface-raised: #1a1a1a;
+  --background-mod-selected: rgba(0, 151, 167, 0.16);
+  --focus-primary: #0097a7;
+  --info-positive-text: #dfdfdf;
+  --status-positive: #4db6ac;
+  --status-positive-background: #0097a7;
+  --status-danger: #ef5350;
+  --status-warning: #ffb300;
+
+  /* Borders and mentions */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --border-muted: rgba(255, 255, 255, 0.04);
+  --background-mentioned: rgba(0, 151, 167, 0.10);
+  --background-mentioned-hover: rgba(0, 151, 167, 0.16);
+  --mention-background: rgba(0, 151, 167, 0.18);
+  --mention-foreground: #4dd0e1;
+
+  /* Scrollbars */
+  --scrollbar-thin-thumb: #2a2a2a;
+  --scrollbar-auto-thumb: #2a2a2a;
+  --scrollbar-auto-track: transparent;
+  --scrollbar-auto-scrollbar-color-thumb: #2a2a2a;
+  --scrollbar-auto-scrollbar-color-track: #101010;
+
+  /* Type */
+  --font-primary: "Noto Sans", "gg sans", sans-serif;
+  --font-display: "Noto Sans", "gg sans", sans-serif;
+  --font-code: "Noto Sans Mono", monospace;
+
+  /* 3 px corners */
+  --radius-xs: 3px;
+  --radius-sm: 3px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-xxl: 3px;
+}
+
+/* Flat window chrome, if Discord draws its own titlebar */
+[class*="titleBar_"],
+[class*="typeWindows_"] {
+  background: var(--background-base-lowest) !important;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Floating surfaces and cards that hardcode their own radius */
+[class*="menu_"]:not([class*="menuItem"]),
+[class*="popout_"],
+[class*="modal_"] [class*="root_"],
+[class*="tooltip_"],
+[class*="embed_"],
+[class*="card_"],
+[class*="searchBar_"],
+[class*="channelTextArea_"] [class*="scrollableContainer_"],
+[class*="contentWrapper_"] {
+  border-radius: 3px !important;
+}
+
+/* Keep the chat/code blocks on the same palette */
+[class*="markup_"] code,
+[class*="markup_"] pre {
+  background: #1a1a1a !important;
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+}
+
+/* The Add Friend tab and primary buttons hardcode Discord blurple */
+[class*="addFriend_"] {
+  background-color: #0097a7 !important;
+}
+
+[class*="addFriend_"]:hover {
+  background-color: #00838f !important;
+}
+
+button[class*="primary_"],
+[class*="button_"][class*="primary_"] {
+  background-color: #0097a7 !important;
+}
+
+button[class*="primary_"]:hover,
+[class*="button_"][class*="primary_"]:hover {
+  background-color: #00838f !important;
+}
+
+button[class*="primary_"]:active,
+[class*="button_"][class*="primary_"]:active {
+  background-color: #006f78 !important;
+}
+
+/* Tabs, sidebar rows and activity cards */
+[class*="tabBar_"] [class*="selected_"],
+[class*="interactiveSelected_"] {
+  background-color: rgba(0, 151, 167, 0.18) !important;
+}
+
+[class*="interactiveSelected_"] [class*="name_"] {
+  color: #ffffff !important;
+}
+
+[class*="itemCard_"],
+[class*="peopleListItem_"],
+[class*="linkButton_"],
+[class*="interactiveSelected_"] {
+  border-radius: 3px !important;
+}
+
+/* Hardcoded brand surfaces that ignore the colour variables */
+[class*="lookFilled_"][class*="colorBrand_"],
+[class*="colorBrand_"][class*="lookFilled_"] {
+  background-color: #0097a7 !important;
+}
+
+[class*="lookFilled_"][class*="colorBrand_"]:hover,
+[class*="colorBrand_"][class*="lookFilled_"]:hover {
+  background-color: #00838f !important;
+}
+
+[class*="lookFilled_"][class*="colorBrand_"]:active,
+[class*="colorBrand_"][class*="lookFilled_"]:active {
+  background-color: #006f78 !important;
+}
+
+[class*="numberBadge_"],
+[class*="lowerBadge_"] {
+  background-color: #0097a7 !important;
+}
+
+[class*="modeSelected_"] {
+  background-color: rgba(0, 151, 167, 0.16) !important;
+}
+
+[class*="modeSelected_"] [class*="name_"],
+[class*="modeSelected_"] [class*="icon_"] {
+  color: #ffffff !important;
+}

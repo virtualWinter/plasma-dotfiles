@@ -25,6 +25,7 @@ Everything user-level that makes up the desktop, not a curated subset:
 | GTK | `~/.config/gtk-3.0`, `~/.config/gtk-4.0` (CSS, assets, settings) |
 | btop | `~/.config/btop` (config + terminal-palette theme) |
 | Zen Browser | Default profile `user.js` + `chrome/*.css` (chrome colors, traffic-light controls, hidden Space header, downloads button instead of Library) |
+| Discord | Vencord theme `plasma-dark.theme.css` plus the enabled-theme and window options; plugin settings are not captured |
 | OpenCode | All CLI themes and the active `theme` setting |
 | Layout | `plasma-org.kde.plasma.desktop-appletsrc` and panel geometry from `plasmashellrc` |
 
@@ -58,6 +59,15 @@ package names instead. Widgets shipped in this repo (Kpple Menu, Flex Hub,
 AppBay) need no extra installation. `jq` is used when available to merge the
 OpenCode theme; a plain fallback runs without it.
 
+Discord has no native custom CSS, so its theme needs
+[Vencord](https://vencord.dev). Install it separately with the
+[Vencord installer](https://github.com/Vencord/Installer) (or `vesktop`,
+which bundles Vencord). `desktop.sh install` copies the theme into
+`~/.config/Vencord/themes` and merges the captured window options into
+`~/.config/Vencord/settings/settings.json`. Enable **Plasma Dark Teal** under
+Settings → Vencord → Themes if it is not active yet. Discord updates remove
+the patch; re-run the installer and the theme stays in place.
+
 ## Restore on a new machine
 
 1. Log into Plasma once so `~/.config` and the activity exist, then log out.
@@ -87,7 +97,8 @@ systemctl --user start plasma-plasmashell.service
 ## Updating the snapshot
 
 After changing the desktop (installing a theme or widget, editing panels,
-colors, icons, Konsole, btop, Zen, GTK, Kvantum or OpenCode themes):
+colors, icons, Konsole, btop, Zen, Discord/Vencord, GTK, Kvantum or OpenCode
+themes):
 
 ```sh
 cd ~/plasma-dotfiles
