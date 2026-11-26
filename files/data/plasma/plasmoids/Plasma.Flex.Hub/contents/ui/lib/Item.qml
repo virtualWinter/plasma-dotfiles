@@ -8,6 +8,7 @@ Item {
     property bool activeSub: true
     property bool activeTitle: true
     property bool bubble: false
+    property bool checked: false
     property string sub: ""
     property int textValue
     property bool valueInBubble: false
@@ -92,7 +93,11 @@ Item {
                     height: width
                     isMask: isMaskIcon
                     visible: !valueInBubble
-                    color: isMaskIcon ? (bubble ? iconColor : Kirigami.Theme.textColor) : Kirigami.Theme.textColor
+                    color: isMaskIcon
+                           ? (bubble ? iconColor
+                                     : checked ? "#4dd0e1"
+                                               : Kirigami.Theme.textColor)
+                           : Kirigami.Theme.textColor
                     source: itemIcon
                     anchors.centerIn: parent
                     layer.enabled: circleMask
@@ -137,6 +142,7 @@ Item {
 
                 Kirigami.Heading {
                     text: sub
+                    color: checked ? "#4dd0e1" : Kirigami.Theme.textColor
                     opacity: 0.7
                     visible: activeSub
                     width: parent.width

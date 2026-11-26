@@ -14,7 +14,7 @@ QtObject {
 
 
     property var activeConnectionIcon: PlasmaNM.ConnectionIcon {
-        connectivity: netStatus.connectivity
+        connectivity: netStatusText.connectivity
     }
     property var handler: PlasmaNM.Handler {
     }

@@ -17,19 +17,34 @@ Item {
         Column {
             anchors.centerIn: parent
             width: parent.width - 24
-            spacing: 1
+            spacing: 5
 
-            Kirigami.Heading {
-                id: name
-                text: textConstants.volume
-                font.weight: Font.DemiBold
-                level: 5
+            Item {
+                width: parent.width
+                height: name.implicitHeight
+
+                Kirigami.Heading {
+                    id: name
+                    anchors.left: parent.left
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: textConstants.volume
+                    font.weight: Font.DemiBold
+                    level: 5
+                }
+
+                Text {
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: Math.round(slider.value) + "%"
+                    color: Kirigami.Theme.textColor
+                    opacity: 0.55
+                    font: Kirigami.Theme.smallFont
+                }
             }
 
-            Slider {
+            ThemeSlider {
                 id: slider
                 width: parent.width
-                height: 22
                 from: 0
                 value: vol.sliderValue
                 to: 100

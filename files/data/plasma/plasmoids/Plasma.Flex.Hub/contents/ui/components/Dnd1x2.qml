@@ -5,6 +5,9 @@ import org.kde.kirigami as Kirigami
 import org.kde.notificationmanager as NotificationManager
 
 Item {
+    id: root
+
+    property bool dndActive: Funcs.checkInhibition()
 
     NotificationManager.Settings {
         id: notificationSettings
@@ -13,16 +16,20 @@ Item {
     Lib.Card {
         width: parent.width
         height: parent.height
+
         Lib.Item {
             width: parent.width
             height: parent.height
-            activeSub: false
+            activeSub: true
             smallMode: false
             isMaskIcon: true
+            checked: root.dndActive
             title: textConstants.fullDnd
-            itemIcon: Funcs.checkInhibition() ? "notifications-disabled" : "notifications"
-            onIconClicked: Funcs.toggleDnd
+            sub: root.dndActive ? i18n("On") : i18n("Off")
+            itemIcon: root.dndActive ? "notifications-disabled" : "notifications"
+            onIconClicked: function() {
+                Funcs.toggleDnd()
+            }
         }
-
     }
 }

@@ -2,7 +2,7 @@ import QtQuick
 import org.kde.plasma.plasmoid 2.0
 import org.kde.kirigami as Kirigami
 
-Column {
+Item {
     id: root
     property string title: ""
     property string bigText: "per"
@@ -13,70 +13,89 @@ Column {
     property bool exeDual: false
     property bool isMask: true
     property bool isSensor: false
+    property bool checked: false
     property int sizeIcon: Plasmoid.configuration.sizeGeneralIcons
 
     property bool enableTitle: Plasmoid.configuration.labelsToggles
 
     signal iconClicked()
 
-    width: parent.width - Kirigami.Units.smallSpacing
-    height: parent.height - Kirigami.Units.smallSpacing
-    clip: true
-
-    anchors.centerIn: parent
-
     Executor {
         id: exe
-        command: cmd
+        command: root.cmd
     }
 
-    Kirigami.Icon {
-        id: logo
-        width: sizeIcon// Kirigami.Units.iconSizes.medium
-        height: width
-        source: itemIcon
-        color: Kirigami.Theme.textColor
-        isMask: parent.isMask
-        //visible: !headerText
-        anchors.top:  parent.top
-        anchors.topMargin: !enableTitle ? (parent.height - sizeIcon)/2 : (parent.height/2 - sizeIcon) /2
+    Rectangle {
+        anchors.fill: parent
+        radius: 3
+        color: root.checked ? Qt.rgba(0, 0.59, 0.65, 0.12) : "transparent"
+        Behavior on color { ColorAnimation { duration: 110 } }
+    }
+
+    Rectangle {
+        id: chip
+        width: 28
+        height: 28
+        radius: 3
         anchors.horizontalCenter: parent.horizontalCenter
+        y: root.enableTitle ? 5 : (parent.height - height) / 2
+        color: root.checked
+               ? "#0097a7"
+               : hover.hovered
+                 ? Qt.rgba(1, 1, 1, 0.14)
+                 : Qt.rgba(1, 1, 1, 0.06)
+        Behavior on color { ColorAnimation { duration: 110 } }
 
-
-        MouseArea {
-            anchors.fill: parent
-            hoverEnabled: true
-            onClicked: {
-                if (exeDual) {
-                    root.iconClicked()
-                    exe.execute()
-                } else {
-                    if (bashExe) {
-                        exe.execute()
-                    } else {
-                        root.iconClicked()
-                    }
-                }
-            }
+        Kirigami.Icon {
+            anchors.centerIn: parent
+            width: Math.min(root.sizeIcon, 18)
+            height: width
+            source: root.itemIcon
+            isMask: root.isMask
+            color: root.checked ? "#ffffff" : Kirigami.Theme.textColor
         }
     }
 
     Kirigami.Heading {
         id: txt
-        text: title
-        width: parent.width - 4
+        text: root.title
+        width: parent.width - 2
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 4
         anchors.horizontalCenter: parent.horizontalCenter
-        height: (parent.height/2) - 4
+        height: 13
         level: 5
-        visible: enableTitle
-        //font.pixelSize: weatherToggle.height < weatherToggle.width ? weatherToggle.height*.15 : weatherToggle.width*.15
-        wrapMode: Text.WordWrap
+        font.weight: Font.Normal
+        opacity: root.checked ? 0.95 : 0.7
+        visible: root.enableTitle
+        wrapMode: Text.NoWrap
         elide: Text.ElideRight
-        maximumLineCount: 2
         verticalAlignment: Text.AlignVCenter
         horizontalAlignment: Text.AlignHCenter
     }
 
+    HoverHandler {
+        id: hover
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        hoverEnabled: true
+        cursorShape: Qt.PointingHandCursor
+        onClicked: {
+            if (root.exeDual) {
+                if (typeof root.onIconClicked === "function") {
+                    root.onIconClicked()
+                }
+                exe.execute()
+            } else if (root.bashExe) {
+                exe.execute()
+            } else {
+                if (typeof root.onIconClicked === "function") {
+                    root.onIconClicked()
+                }
+                root.iconClicked()
+            }
+        }
+    }
 }

@@ -82,6 +82,7 @@ Item {
             color: customColorbg
             radius: customRadius
             opacity: isShadow ? 0 : isMask ? 1 : customOpacity / 100
+            Behavior on color { ColorAnimation { duration: 110 } }
         }
     }
 

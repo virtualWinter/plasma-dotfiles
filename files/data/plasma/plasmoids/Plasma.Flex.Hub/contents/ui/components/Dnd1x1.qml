@@ -18,11 +18,9 @@ Item {
             width: parent.width
             height: parent.height
             title: i18n("DND")
-            itemIcon: {
-                return (Funcs.checkInhibition() ? "notifications-disabled" : "notifications");
-            }
-            onIconClicked: {
-                Funcs.toggleDnd();
+            itemIcon: Funcs.checkInhibition() ? "notifications-disabled" : "notifications"
+            onIconClicked: function() {
+                Funcs.toggleDnd()
             }
         }
     }

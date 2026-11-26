@@ -24,6 +24,10 @@ Item {
     property int customRadiusCard: Plasmoid.configuration.radiusCardCustom
     property int customOpacityCard: Plasmoid.configuration.opacityCardCustom
 
+    HoverHandler {
+        id: cardHover
+    }
+
 
     Rectangle {
         color: backgrounfColor
@@ -42,7 +46,9 @@ Item {
         isCustom: customCard
         width: parent.width
         height:  parent.height
-        customColorbg: customColorCard
+        customColorbg: cardHover.hovered
+                       ? Qt.lighter(root.customColorCard, 1.18)
+                       : root.customColorCard
         customRadius: customRadiusCard
         customOpacity: customOpacityCard
         opacity: enabledCustomColor || enabledColor ? 0.8 : 1.0

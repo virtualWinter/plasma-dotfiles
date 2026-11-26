@@ -2,24 +2,26 @@ import QtQuick
 import "../lib" as Lib
 import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
-//import org.kde.plasma.private.brightnesscontrolplugin
 
 Item {
-    property bool mouseAreaActive:  false
+    property bool mouseAreaActive: false
     property bool nightLight: Plasmoid.configuration.nightMode
 
     Lib.Card {
         width: parent.width
-        height:parent.height
+        height: parent.height
 
         Lib.MiniButton {
             width: parent.width
             height: parent.height
-            title: !nightLight ? "On" : "Off"
+            title: i18n("Night Light")
+            checked: nightLight
             itemIcon: nightLight ? "redshift-status-on" : "redshift-status-off"
-            onIconClicked: {
+            onIconClicked: function() {
                 Plasmoid.configuration.nightMode = !nightLight
-                control.nightMode()
+                if (control) {
+                    control.nightMode()
+                }
             }
         }
     }

@@ -42,7 +42,7 @@ Item {
         onDataChanged: {
             const value = data(index(0, 0), Sensors.SensorDataModel.Value);
             if (value !== undefined && value !== null) {
-                if (value.indexOf("6.4") >= 0) {
+                if (parseFloat(value) >= 6.4) {
                     code = sourceBrightnessPlasma64orPlusQml;
                 } else {
                     code = sourceBrightnessQML;
@@ -72,7 +72,7 @@ Item {
     property int heightFactor: Kirigami.Units.gridUnit * 3
     property int footer_height: spacing + (notificationShelf.visible ? spacing + notificationShelf.height : 0)
     property var mainGridsFilled: []
-    property int spacing: 4
+    property int spacing: 6
     property int factorX: spacing + widthFactor
     property int factorY: spacing + heightFactor
     property int rows: gridModel.count > 0 ? lastR() : 2
@@ -278,14 +278,33 @@ Item {
         x: root.spacing
         y: root.rows * root.factorY + root.spacing
         width: root.width - 2 * root.spacing
-        height: 26 + feedHeight
-        readonly property int feedHeight: history.count ?  Math.min(168, Math.ceil(feed.contentHeight) || 54) : 0
-        spacing: 2
+        height: 18 + spacing + feedHeight
+        readonly property int feedHeight: history.count ? Math.min(150, Math.ceil(feed.contentHeight) || 54) : 0
+        spacing: 6
         RowLayout {
             Layout.fillWidth: true
-            Layout.preferredHeight: 24
-            PC.Label { text: i18n("Notifications"); font.weight: Font.DemiBold; Layout.fillWidth: true }
-            PC.Label { text: String(history.count); opacity: 0.6 }
+            Layout.preferredHeight: 18
+            PC.Label {
+                text: i18n("Notifications")
+                font.weight: Font.DemiBold
+                font.pixelSize: 11
+                opacity: 0.85
+                Layout.fillWidth: true
+            }
+            Rectangle {
+                Layout.alignment: Qt.AlignVCenter
+                implicitWidth: Math.max(18, countLabel.implicitWidth + 8)
+                implicitHeight: 14
+                radius: 3
+                color: Qt.rgba(0, 0.59, 0.65, 0.22)
+                PC.Label {
+                    id: countLabel
+                    anchors.centerIn: parent
+                    text: String(history.count)
+                    font.pixelSize: 9
+                    color: "#4dd0e1"
+                }
+            }
         }
         ListView {
             id: feed
@@ -299,18 +318,60 @@ Item {
             delegate: Rectangle {
                 id: card
                 required property string applicationName
+                required property string applicationIconName
                 required property string summary
                 required property string body
                 width: ListView.view.width
-                height: words.implicitHeight + 12
+                height: content.implicitHeight + 16
                 radius: 3
-                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.055)
-                Column {
-                    id: words
-                    x: 9; y: 6; width: parent.width - 18
-                    PC.Label { width: parent.width; text: card.applicationName; textFormat: Text.PlainText; opacity: 0.65; elide: Text.ElideRight }
-                    PC.Label { width: parent.width; text: card.summary; textFormat: Text.PlainText; font.weight: Font.DemiBold; wrapMode: Text.Wrap }
-                    PC.Label { width: parent.width; visible: card.body.length > 0; text: card.body.replace(/<[^>]*>/g, ""); textFormat: Text.PlainText; wrapMode: Text.Wrap }
+                color: "#1a1a1a"
+                border.width: 1
+                border.color: Qt.rgba(1, 1, 1, 0.06)
+                RowLayout {
+                    id: content
+                    x: 9; y: 8
+                    width: parent.width - 18
+                    spacing: 8
+                    Kirigami.Icon {
+                        Layout.alignment: Qt.AlignTop
+                        Layout.preferredWidth: 18
+                        Layout.preferredHeight: 18
+                        source: card.applicationIconName && card.applicationIconName.length
+                                ? card.applicationIconName
+                                : "notifications"
+                    }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 1
+                        PC.Label {
+                            Layout.fillWidth: true
+                            text: card.applicationName
+                            textFormat: Text.PlainText
+                            font.pixelSize: 9
+                            opacity: 0.55
+                            elide: Text.ElideRight
+                        }
+                        PC.Label {
+                            Layout.fillWidth: true
+                            text: card.summary
+                            textFormat: Text.PlainText
+                            font.pixelSize: 11
+                            font.weight: Font.DemiBold
+                            elide: Text.ElideRight
+                            maximumLineCount: 1
+                        }
+                        PC.Label {
+                            Layout.fillWidth: true
+                            visible: card.body.length > 0
+                            text: card.body.replace(/<[^>]*>/g, "")
+                            textFormat: Text.PlainText
+                            font.pixelSize: 10
+                            opacity: 0.72
+                            wrapMode: Text.Wrap
+                            elide: Text.ElideRight
+                            maximumLineCount: 2
+                        }
+                    }
                 }
             }
         }
