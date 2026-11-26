@@ -17,6 +17,10 @@ location=0
 plugin=org.kde.plasma.folder
 wallpaperplugin=org.kde.image
 
+[Containments][1][Wallpaper][org.kde.image][General]
+FillMode=2
+Image=@@DATA_URI@@/wallpapers/galaxy-waves.jpg
+
 [Containments][2]
 activityId=@@ACTIVITY@@
 formfactor=2
