@@ -12,3 +12,8 @@ user_pref("zen.theme.content-element-separation", 6);
 // Flat surfaces, like Konsole and btop.
 user_pref("zen.theme.acrylic-urlbar", false);
 user_pref("zen.theme.acrylic-sidebar", false);
+
+// Use Firefox's downloads button in the sidebar footer instead of Zen's Library.
+user_pref("zen.library.enabled", false);
+// Keep that button visible even with no downloads, like the Library button was.
+user_pref("browser.download.autohideButton", false);

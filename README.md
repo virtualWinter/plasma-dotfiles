@@ -22,7 +22,7 @@ Everything user-level that makes up the desktop, not a curated subset:
 | Kvantum | Every theme in `~/.config/Kvantum` + `kvantum.kvconfig` |
 | GTK | `~/.config/gtk-3.0`, `~/.config/gtk-4.0` (CSS, assets, settings) |
 | btop | `~/.config/btop` (config + terminal-palette theme) |
-| Zen Browser | Default profile `user.js` + `chrome/*.css` (chrome colors, traffic-light controls, hidden Space header) |
+| Zen Browser | Default profile `user.js` + `chrome/*.css` (chrome colors, traffic-light controls, hidden Space header, downloads button instead of Library) |
 | OpenCode | All CLI themes and the active `theme` setting |
 | Layout | `plasma-org.kde.plasma.desktop-appletsrc` and panel geometry from `plasmashellrc` |
 
