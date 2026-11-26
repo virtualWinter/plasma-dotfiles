@@ -41,7 +41,8 @@ packs/          icon and cursor themes as .tar.xz + manifest.tsv
 
 `files/` stores `@@DATA@@` / `@@DATA_URI@@` placeholders so paths are rewritten
 to the new home directory; the activity ID is stored as `@@ACTIVITY@@` and
-filled from the destination machine.
+filled from the destination machine. Pack archives are created with neutral
+`0/0` ownership so they do not embed the local username.
 
 ## Requirements on the new system
 
