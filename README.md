@@ -1,52 +1,56 @@
 # Plasma desktop dotfiles
 
-Version-controlled copy of this KDE Plasma 6 desktop: theme, colors, panels,
-window decorations, icon/cursor packs, Konsole profile, and the custom
-plasmoids. Includes a restore script for a fresh machine.
+Version-controlled copy of this KDE Plasma 6 desktop: every installed theme,
+icon and cursor pack, widget, panel layout, color scheme and terminal profile.
+Includes a restore script for a fresh machine.
 
 ## What is captured
 
-| Area | Details |
-| --- | --- |
-| Plasma theme | `Utterly-Round-Solid-Slim` (plus `Utterly-Round`, `Utterly-Round-Solid`) |
-| Window decoration | `Utterly-Round-Dark-Solid` Aurorae (all four variants) |
-| Color scheme | `MateriaDarkGraphite` (plus the other installed schemes) |
-| Icons | `BigSur-black`, `BigSur-black-dark` |
-| Cursors | `WhiteSur-cursors` |
-| Console | Konsole profile `Profile 1` + `MateriaDarkGraphite` scheme |
-| Plasmoids | Kpple Menu, Plasma Flex Hub, AppBay panel |
-| Layout | `plasma-org.kde.plasma.desktop-appletsrc` and panel geometry from `plasmashellrc` |
-| CLI | OpenCode theme (`system`) |
-| Kvantum | Generated `Utterly-*` themes (engine must be installed separately) |
+Everything user-level that makes up the desktop, not a curated subset:
 
-Not captured: credentials, browser/session data, app-specific databases,
-monitor serials/UUIDs, wallpaper files, and shell migration state.
+| Area | Contents |
+| --- | --- |
+| Plasma themes | Every theme in `~/.local/share/plasma/desktoptheme` (`Utterly-Round`, `-Solid`, `-Solid-Slim`, and anything added later) |
+| Window decorations | Every Aurorae theme (`Utterly-Round-*`, `MacSequoia-*`, …) |
+| Widgets | Every plasmoid in `~/.local/share/plasma/plasmoids` (Kpple Menu, Plasma Flex Hub, AppBay) |
+| Look & feel | `plasma/look-and-feel`, `layout-templates`, `wallpapers`, `ksplash` if present |
+| Icons | Every theme and loose icon in `~/.local/share/icons` plus `~/.icons` |
+| Cursors | Every theme in `~/.icons` / `~/.local/share/icons` |
+| Fonts & sounds | `~/.local/share/fonts`, `~/.local/share/sounds` if present |
+| Color schemes | Every `.colors` file in `~/.local/share/color-schemes` |
+| Konsole | Every profile and color scheme in `~/.local/share/konsole` |
+| Kvantum | Every theme in `~/.config/Kvantum` + `kvantum.kvconfig` |
+| GTK | `~/.config/gtk-3.0`, `~/.config/gtk-4.0` (CSS, assets, settings) |
+| OpenCode | All CLI themes and the active `theme` setting |
+| Layout | `plasma-org.kde.plasma.desktop-appletsrc` and panel geometry from `plasmashellrc` |
+
+Not captured: credentials, browser/session data, app databases, monitor
+serials/UUIDs, shell migration state, and Trash. The AppGrid widget is a
+compiled plugin (not QML) and cannot live in this repo; it is installed as a
+package — see below.
 
 ## Layout
 
 ```
-desktop.py      capture / install tool
-files/          current snapshot (config + data trees)
-packs/          icon and cursor themes as .tar.xz
+desktop.py      capture / install / deps tool
+files/          snapshot: config tree, data tree, panel layout
+packs/          icon and cursor themes as .tar.xz + manifest.json
 ```
 
-`files/` uses `@@DATA@@` / `@@DATA_URI@@` placeholders in the panel layout so
-paths are rewritten to the new home directory. The activity ID is stored as
-`@@ACTIVITY@@` and filled from the destination machine.
+`files/` stores `@@DATA@@` / `@@DATA_URI@@` placeholders so paths are rewritten
+to the new home directory; the activity ID is stored as `@@ACTIVITY@@` and
+filled from the destination machine.
 
 ## Requirements on the new system
 
 ```sh
-sudo pacman -S plasma-desktop konsole kvantum
+./desktop.py deps
 ```
 
-Widgets used by the layout (AppGrid is not packaged here):
-
-- `com.github.edmogeor.kppleMenu` — bundled in this repo
-- `Plasma.Flex.Hub` — bundled in this repo
-- `Plasma.AppBay` — bundled, but the AppGrid panel widget is **not**:
-  install `plasma6-applets-appgrid` from the AUR
-- System tray / appmenu / clocks come with `plasma-desktop`
+This installs `plasma-desktop`, `konsole`, `kvantum`, and — through `yay` or
+`paru` — `plasma6-applets-appgrid`. If no AUR helper is present it prints the
+package names instead. Widgets shipped in this repo (Kpple Menu, Flex Hub,
+AppBay) need no extra installation.
 
 ## Restore on a new machine
 
@@ -58,14 +62,15 @@ Widgets used by the layout (AppGrid is not packaged here):
 ```sh
 git clone <this-repo-url> ~/plasma-dotfiles
 cd ~/plasma-dotfiles
-./desktop.py install --dry-run   # shows what will be replaced
+./desktop.py install --dry-run   # lists what will be replaced
 ./desktop.py install
 ```
 
 An automatic timestamped backup of everything replaced is printed and kept
-under `~/plasma-restore-<date>-*`. Log back into Plasma afterwards.
+under `~/plasma-restore-<date>-*`. Missing widget plugins are reported at the
+end; install them and log back into Plasma.
 
-If you need to run it inside a Plasma session anyway, quit Plasma first:
+If you need to run it inside a Plasma session anyway, stop the shell first:
 
 ```sh
 systemctl --user stop plasma-plasmashell.service
@@ -75,7 +80,8 @@ systemctl --user start plasma-plasmashell.service
 
 ## Updating the snapshot
 
-After changing the desktop (theme, panel layout, colors, Konsole profile):
+After changing the desktop (installing a theme or widget, editing panels,
+colors, icons, Konsole, GTK, Kvantum or OpenCode themes):
 
 ```sh
 cd ~/plasma-dotfiles
@@ -85,4 +91,5 @@ git commit -m "Update desktop snapshot"
 ```
 
 `capture` stages the new snapshot first and only then replaces `files/` and
-`packs/`, so a missing source file never leaves a half-written snapshot.
+`packs/`, so a missing source directory never leaves a half-written snapshot.
+Caches, `*.original` backups and GTK lock files are excluded automatically.

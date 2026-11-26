@@ -1,0 +1,17 @@
+[
+  {
+    "name": "BigSur-black",
+    "archive": "BigSur-black.tar.xz",
+    "dest": "icons"
+  },
+  {
+    "name": "BigSur-black-dark",
+    "archive": "BigSur-black-dark.tar.xz",
+    "dest": "icons"
+  },
+  {
+    "name": "WhiteSur-cursors",
+    "archive": "WhiteSur-cursors.tar.xz",
+    "dest": "icons"
+  }
+]
