@@ -20,27 +20,27 @@ Item {
     function determineIcon(value) {
         var icon = "";
         if (value < 10) {
-            icon = "battery-000-symbolic";
+            icon = "battery-000";
         } else if (value < 20) {
-            icon = "battery-010-symbolic";
+            icon = "battery-010";
         } else if (value < 30) {
-            icon = "battery-020-symbolic";
+            icon = "battery-020";
         } else if (value < 40) {
-            icon = "battery-030-symbolic";
+            icon = "battery-030";
         } else if (value < 50) {
-            icon = "battery-040-symbolic";
+            icon = "battery-040";
         } else if (value < 60) {
-            icon = "battery-050-symbolic";
+            icon = "battery-050";
         } else if (value < 70) {
-            icon = "battery-060-symbolic";
+            icon = "battery-060";
         } else if (value < 80) {
-            icon = "battery-070-symbolic";
+            icon = "battery-070";
         } else if (value < 90) {
-            icon = "battery-080-symbolic";
+            icon = "battery-080";
         } else if (value < 100) {
-            icon = "battery-090-symbolic";
+            icon = "battery-090";
         } else {
-            icon = "battery-100-symbolic";
+            icon = "battery-100";
         }
 
         if (batteryChargid) {
