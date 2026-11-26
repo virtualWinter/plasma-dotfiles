@@ -102,7 +102,7 @@ popupHeight=249
 popupWidth=226
 
 [Containments][27][Applets][52][Configuration][General]
-icon=@@DATA@@/icons/apple-logo.svg
+icon=@@DATA@@/icons/arch-logo.svg
 
 [Containments][27][Applets][53]
 immutability=1
