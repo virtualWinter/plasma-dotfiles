@@ -98,6 +98,8 @@ kdeglobals	WM	activeForeground	223,223,223
 kdeglobals	WM	inactiveBackground	30,30,30
 kdeglobals	WM	inactiveBlend	30,30,30
 kdeglobals	WM	inactiveForeground	139,139,139
+kwinrc	org.kde.kdecoration2	BorderSize	None
+kwinrc	org.kde.kdecoration2	BorderSizeAuto	false
 kwinrc	org.kde.kdecoration2	ButtonsOnLeft	XIA
 kwinrc	org.kde.kdecoration2	ButtonsOnRight	M
 kwinrc	org.kde.kdecoration2	library	org.kde.kwin.aurorae.v2

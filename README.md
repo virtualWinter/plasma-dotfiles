@@ -96,4 +96,5 @@ git commit -m "Update desktop snapshot"
 
 `capture` stages the new snapshot first and only then replaces `files/` and
 `packs/`, so a missing source directory never leaves a half-written snapshot.
-Caches, `*.original` backups and GTK lock files are excluded automatically.
+Caches, `*.original` backups, GTK bookmarks and lock files are excluded
+automatically.

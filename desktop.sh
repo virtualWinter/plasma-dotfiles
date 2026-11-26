@@ -226,6 +226,11 @@ capture() {
     -o -name '*.lock.*' -o -name '.git' -o -name '__pycache__' \) -prune \
     -exec rm -rf {} +
 
+  # GTK file bookmarks are personal data, not part of the theme snapshot.
+  rm -f "$stage/files/config/gtk-3.0/bookmarks" \
+        "$stage/files/config/gtk-3.0/gtk-bookmarks" \
+        "$stage/files/config/gtk-4.0/bookmarks"
+
   declare -A seen=()
   for rel in "$data/icons" "$home/.icons"; do
     [[ -d $rel ]] || continue
