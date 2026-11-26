@@ -25,7 +25,7 @@ data_dirs=(
   fonts
   sounds
 )
-config_dirs=(Kvantum gtk-3.0 gtk-4.0)
+config_dirs=(Kvantum gtk-3.0 gtk-4.0 btop)
 
 die() { printf '%s\n' "$*" >&2; exit 1; }
 

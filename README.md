@@ -21,6 +21,7 @@ Everything user-level that makes up the desktop, not a curated subset:
 | Konsole | Every profile and color scheme in `~/.local/share/konsole` |
 | Kvantum | Every theme in `~/.config/Kvantum` + `kvantum.kvconfig` |
 | GTK | `~/.config/gtk-3.0`, `~/.config/gtk-4.0` (CSS, assets, settings) |
+| btop | `~/.config/btop` (config + terminal-palette theme) |
 | OpenCode | All CLI themes and the active `theme` setting |
 | Layout | `plasma-org.kde.plasma.desktop-appletsrc` and panel geometry from `plasmashellrc` |
 
@@ -82,7 +83,7 @@ systemctl --user start plasma-plasmashell.service
 ## Updating the snapshot
 
 After changing the desktop (installing a theme or widget, editing panels,
-colors, icons, Konsole, GTK, Kvantum or OpenCode themes):
+colors, icons, Konsole, btop, GTK, Kvantum or OpenCode themes):
 
 ```sh
 cd ~/plasma-dotfiles

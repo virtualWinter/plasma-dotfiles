@@ -1,0 +1,78 @@
+# Theme: MateriaDarkGraphite
+# Terminal palette taken from the Konsole "Materia Dark Graphite" scheme.
+
+# Main bg
+theme[main_bg]="#101010"
+
+# Main text color
+theme[main_fg]="#dfdfdf"
+
+# Title color for boxes
+theme[title]="#dfdfdf"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#0097a7"
+
+# Background color of selected item in processes box
+theme[selected_bg]="#474747"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="#ffffff"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#474747"
+
+# Misc colors for processes box including mini cpu graphs, details memory graph and details status text
+theme[proc_misc]="#0097a7"
+
+# Box outlines and divider lines
+theme[cpu_box]="#474747"
+theme[mem_box]="#474747"
+theme[net_box]="#474747"
+theme[proc_box]="#474747"
+theme[div_line]="#474747"
+
+# Temperature graph colors
+theme[temp_start]="#4caf50"
+theme[temp_mid]="#ff9800"
+theme[temp_end]="#f44336"
+
+# CPU graph colors
+theme[cpu_start]="#4caf50"
+theme[cpu_mid]="#ff9800"
+theme[cpu_end]="#f44336"
+
+# Mem/Disk free meter
+theme[free_start]="#4caf50"
+theme[free_mid]="#ff9800"
+theme[free_end]="#f44336"
+
+# Mem/Disk cached meter
+theme[cached_start]="#0097a7"
+theme[cached_mid]="#1a73e8"
+theme[cached_end]="#9c27b0"
+
+# Mem/Disk available meter
+theme[available_start]="#4caf50"
+theme[available_mid]="#ff9800"
+theme[available_end]="#f44336"
+
+# Mem/Disk used meter
+theme[used_start]="#4caf50"
+theme[used_mid]="#ff9800"
+theme[used_end]="#f44336"
+
+# Download graph colors
+theme[download_start]="#0097a7"
+theme[download_mid]="#1a73e8"
+theme[download_end]="#9c27b0"
+
+# Upload graph colors
+theme[upload_start]="#1a73e8"
+theme[upload_mid]="#9c27b0"
+theme[upload_end]="#f44336"
+
+# Process box graph colors
+theme[process_start]="#4caf50"
+theme[process_mid]="#ff9800"
+theme[process_end]="#f44336"
