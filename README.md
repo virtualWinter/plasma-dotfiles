@@ -1,5 +1,7 @@
 # Plasma desktop dotfiles
 
+![Desktop preview](assets/preview.png)
+
 Version-controlled copy of this KDE Plasma 6 desktop: every installed theme,
 icon and cursor pack, widget, panel layout, color scheme and terminal profile.
 Includes a bash restore script for a fresh machine.
