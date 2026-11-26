@@ -69,6 +69,16 @@ zen-workspace {
   ) !important;
 }
 
+/* Hide the Space header strip (icon, name, chevron, actions). */
+.zen-current-workspace-indicator {
+  display: none !important;
+}
+
+/* No pinned tabs: drop the leftover separator band above the tab list. */
+.zen-workspace-pinned-tabs-section:not(:has(.tabbrowser-tab)) .pinned-tabs-container-separator {
+  display: none !important;
+}
+
 /* Address bar / search field: flat dark surface with a hairline edge. */
 #urlbar:not([breakout-extend]) .urlbar-background {
   background-color: #1a1a1a !important;
