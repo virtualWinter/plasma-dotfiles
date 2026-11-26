@@ -55,7 +55,18 @@ PlasmoidItem {
             anchors.centerIn: parent
             spacing: 3
             Kirigami.Icon { width: button.side; height: width; source: networkIcon.connectionIcon; isMask: true }
-            Kirigami.Icon { width: button.side; height: width; source: "preferences-system-bluetooth-symbolic"; isMask: true; opacity: Bluetooth.Manager.bluetoothOperational ? 1 : 0.55 }
+            Item {
+                width: button.side
+                height: button.side
+                Kirigami.Icon {
+                    anchors.centerIn: parent
+                    width: Math.round(button.side * 0.78)
+                    height: width
+                    source: "preferences-system-bluetooth-symbolic"
+                    isMask: true
+                    opacity: Bluetooth.Manager.bluetoothOperational ? 1 : 0.55
+                }
+            }
             Kirigami.Icon { width: button.side; height: width; visible: battery.hasBatteries; source: "battery-" + String(Math.floor(battery.percent / 10) * 10).padStart(3,"0") + (battery.pluggedIn ? "-charging" : "") + "-symbolic"; isMask: true }
             Text {
                 visible: battery.hasBatteries
