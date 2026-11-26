@@ -15,6 +15,9 @@
   --zen-colors-tertiary: #101010 !important;
   --tabpanel-background-color: #101010 !important;
 
+  /* Accent used by Zen's derived colors */
+  --zen-colors-primary: #0097a7 !important;
+
   /* Text */
   --toolbox-textcolor: #dfdfdf !important;
   --toolbar-color: #dfdfdf !important;
@@ -30,8 +33,15 @@
   --toolbar-field-focus-background-color: #202020 !important;
   --zen-urlbar-background: #1a1a1a !important;
   --urlbar-box-bgcolor: #1a1a1a !important;
+  --zen-toolbar-element-bg: #1a1a1a !important;
+  --zen-toolbar-element-bg-hover: #242424 !important;
   --arrowpanel-background: #161616 !important;
   --arrowpanel-border-color: rgba(255, 255, 255, 0.08) !important;
+
+  /* Same ~3 px roundness as the Plasma theme. Circles stay circles. */
+  --border-radius-small: 3px !important;
+  --border-radius-medium: 3px !important;
+  --border-radius-large: 3px !important;
 }
 
 /* Paint the actual chrome containers, not only the derived variables. */
@@ -40,7 +50,8 @@
 #TabsToolbar,
 #nav-bar,
 #PersonalToolbar,
-#titlebar {
+#titlebar,
+.zen-toolbar-background {
   background-color: #101010 !important;
 }
 
@@ -49,17 +60,102 @@
   border-top: none !important;
 }
 
-/* In-window window controls: quiet, with a red close hover. */
+/* Selected tab picks up the desktop accent instead of Zen's near-gray. */
+zen-workspace {
+  --tab-background-color-selected: color-mix(
+    in srgb,
+    var(--zen-primary-color) 25%,
+    rgba(255, 255, 255, 0.14)
+  ) !important;
+}
+
+/* Address bar / search field: flat dark surface with a hairline edge. */
+#urlbar:not([breakout-extend]) .urlbar-background {
+  background-color: #1a1a1a !important;
+  outline: 1px solid rgba(255, 255, 255, 0.07) !important;
+  outline-offset: -1px !important;
+  border-radius: 3px !important;
+}
+
+#urlbar:not([breakout-extend]):hover .urlbar-background {
+  background-color: #1f1f1f !important;
+}
+
+#urlbar[focused="true"]:not([breakout-extend]) .urlbar-background {
+  outline-color: rgba(0, 151, 167, 0.65) !important;
+}
+
+/*
+ * In-window window controls: the same macOS-style traffic lights used by the
+ * "Utterly-Round-Dark-Solid" KWin decoration (close #ff2a2a, minimize #f67400,
+ * maximize #27ae60, 15 px circles, glyph shown on hover).
+ */
+.titlebar-buttonbox {
+  gap: 8px !important;
+  padding-inline: 12px !important;
+  align-items: center !important;
+}
+
 .titlebar-button {
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  background-color: #3a3a3a !important;
+  transition: filter 90ms ease !important;
+}
+
+.titlebar-button.titlebar-close {
+  background-color: #ff2a2a !important;
+}
+
+.titlebar-button.titlebar-min {
+  background-color: #f67400 !important;
+}
+
+.titlebar-button.titlebar-max,
+.titlebar-button.titlebar-restore {
+  background-color: #27ae60 !important;
+}
+
+/* Glyph stays hidden until hover, like the decoration. */
+.titlebar-button > .toolbarbutton-icon {
+  width: 15px !important;
+  height: 15px !important;
+  background-size: 9px 9px !important;
   background-color: transparent !important;
-  color: #dfdfdf !important;
+  background-position: center center !important;
+  border-radius: 50% !important;
+  -moz-context-properties: stroke !important;
+  stroke: #f5f5ef !important;
+  opacity: 0 !important;
+  transition: opacity 90ms ease !important;
+}
+
+.titlebar-button:hover > .toolbarbutton-icon,
+.titlebar-button:focus-visible > .toolbarbutton-icon {
+  opacity: 1 !important;
+  background-color: transparent !important;
+  outline: none !important;
 }
 
 .titlebar-button:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important;
+  filter: brightness(1.12) !important;
 }
 
-.titlebar-button.titlebar-close:hover {
-  background-color: #c42b1c !important;
-  color: #ffffff !important;
+.titlebar-button:hover:active {
+  filter: brightness(0.9) !important;
+}
+
+/* Unfocused window: muted dots instead of bright colors. */
+:root:-moz-window-inactive .titlebar-button {
+  background-color: #8e8e8e !important;
+  filter: none !important;
+}
+
+:root:-moz-window-inactive .titlebar-button > .toolbarbutton-icon {
+  opacity: 0 !important;
 }
