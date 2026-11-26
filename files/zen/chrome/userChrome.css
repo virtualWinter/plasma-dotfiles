@@ -1,0 +1,65 @@
+/*
+ * Match Zen's chrome to the Plasma / Konsole "Materia Dark Graphite" palette.
+ * Page area stays untouched.
+ */
+
+:root {
+  /* Chrome surfaces */
+  --zen-main-browser-background: #101010 !important;
+  --zen-main-browser-background-toolbar: #101010 !important;
+  --zen-main-browser-background-old: #101010 !important;
+  --zen-main-browser-background-toolbar-old: #101010 !important;
+  --zen-branding-bg: #101010 !important;
+  --zen-branding-dark: #101010 !important;
+  --zen-themed-toolbar-bg-transparent: #101010 !important;
+  --zen-colors-tertiary: #101010 !important;
+  --tabpanel-background-color: #101010 !important;
+
+  /* Text */
+  --toolbox-textcolor: #dfdfdf !important;
+  --toolbar-color: #dfdfdf !important;
+  --toolbar-text-color: #dfdfdf !important;
+  --toolbar-field-color: #dfdfdf !important;
+
+  /* Subtle separators instead of the default light borders */
+  --zen-colors-border: rgba(255, 255, 255, 0.08) !important;
+  --zen-appcontent-border: 1px solid rgba(255, 255, 255, 0.08) !important;
+
+  /* Slightly lifted input and popup surfaces */
+  --toolbar-field-background-color: #1a1a1a !important;
+  --toolbar-field-focus-background-color: #202020 !important;
+  --zen-urlbar-background: #1a1a1a !important;
+  --urlbar-box-bgcolor: #1a1a1a !important;
+  --arrowpanel-background: #161616 !important;
+  --arrowpanel-border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Paint the actual chrome containers, not only the derived variables. */
+#navigator-toolbox,
+#zen-sidebar,
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar,
+#titlebar {
+  background-color: #101010 !important;
+}
+
+#nav-bar {
+  box-shadow: none !important;
+  border-top: none !important;
+}
+
+/* In-window window controls: quiet, with a red close hover. */
+.titlebar-button {
+  background-color: transparent !important;
+  color: #dfdfdf !important;
+}
+
+.titlebar-button:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.titlebar-button.close:hover {
+  background-color: #c42b1c !important;
+  color: #ffffff !important;
+}

@@ -62,6 +62,23 @@ ini_dump() {
   ' "$1"
 }
 
+zen_profile() {
+  # Resolve the default Zen profile from profiles.ini (relative path).
+  local ini=${1:-$cfg/zen/profiles.ini} section="" key value path="" install=""
+  [[ -f $ini ]] || return 1
+  while IFS='=' read -r key value; do
+    case $key in
+      \[*) section=$key; continue ;;
+    esac
+    case $section in
+      "[Install"*) [[ $key == Default ]] && install=$value ;;
+      "[Profile"*) [[ $key == Path && -z $path ]] && path=$value ;;
+    esac
+  done < "$ini"
+  [[ -n $install || -n $path ]] || return 1
+  printf '%s\n' "${install:-$path}"
+}
+
 capture_settings() {
   local out=$1
   : > "$out"
@@ -180,6 +197,21 @@ capture() {
   fi
 
   capture_settings "$stage/files/settings.tsv"
+
+  local zen
+  if zen=$(zen_profile); then
+    if [[ -f $cfg/zen/$zen/user.js ]]; then
+      mkdir -p "$stage/files/zen"
+      cp "$cfg/zen/$zen/user.js" "$stage/files/zen/user.js"
+    fi
+    if [[ -d $cfg/zen/$zen/chrome ]]; then
+      mkdir -p "$stage/files/zen/chrome"
+      for src in "$cfg/zen/$zen/chrome/"*.css; do
+        [[ -f $src ]] || continue
+        cp "$src" "$stage/files/zen/chrome/"
+      done
+    fi
+  fi
 
   local text
   text=$(<"$cfg/$layout")
@@ -331,6 +363,24 @@ install_all() {
   printf '%s\n' "$text" > "$cfg/$layout"
 
   restore_cli
+
+  local zen
+  if zen=$(zen_profile); then
+    if [[ -f $files/zen/user.js ]]; then
+      backup_path "$cfg/zen/$zen/user.js" "$cfg" config
+      cp "$files/zen/user.js" "$cfg/zen/$zen/user.js"
+    fi
+    if [[ -d $files/zen/chrome ]]; then
+      for src in "$files/zen/chrome/"*.css; do
+        [[ -f $src ]] || continue
+        mkdir -p "$cfg/zen/$zen/chrome"
+        backup_path "$cfg/zen/$zen/chrome/$(basename "$src")" "$cfg" config
+        cp "$src" "$cfg/zen/$zen/chrome/"
+      done
+    fi
+  elif [[ -d $files/zen ]]; then
+    printf 'note: Zen profile not found; start Zen once, then re-run install for its theme.\n'
+  fi
 
   if [[ -f $files/settings.tsv ]]; then
     local file group key value part
