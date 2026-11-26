@@ -148,7 +148,7 @@ write_pack() {
     -exec rm -rf {} +
   fix_symlinks "$pack_root" "$name"
   archive=$name.tar.xz
-  tar -C "$stage/pack" -cJf "$stage/packs/$archive" "$name"
+  tar -C "$stage/pack" --owner=0 --group=0 --numeric-owner -cJf "$stage/packs/$archive" "$name"
   printf '%s\t%s\t%s\n' "$name" "$archive" "icons" >> "$stage/packs/manifest.tsv"
 }
 
