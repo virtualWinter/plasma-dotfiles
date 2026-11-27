@@ -37,7 +37,7 @@ package — see below.
 ## Layout
 
 ```
-desktop.sh      capture / install / deps script (bash)
+desktop.sh      unified Bash installer, snapshot tool and VS Code launcher
 files/          snapshot: config tree, data tree, panel layout, settings.tsv
 packs/          icon and cursor themes as .tar.xz + manifest.tsv
 ```
@@ -70,12 +70,14 @@ the patch; re-run the installer and the theme stays in place.
 
 ## Restore on a new machine
 
-For Discord-style window corners and traffic lights in VS Code on Arch,
-install [Custom UI Style](https://github.com/subframe7536/vscode-custom-ui-style)
-(`code --install-extension subframe7536.custom-ui-style`), copy
-`vscode-chrome.css` to `~/.config/Code/plasma-chrome.css`, and merge these
-entries into your user settings. Quit VS Code, launch `./vscode-chrome.sh`
-to use a writable user copy, accept the extension's backup prompt and run
+`./desktop.sh install` also sets up VS Code styling when Arch VS Code
+is installed. For **VS Code only**, run `./desktop.sh vscode-setup` inside
+your normal desktop session. It installs the CSS, the
+[Custom UI Style](https://github.com/subframe7536/vscode-custom-ui-style)
+extension, and KDE launcher entries. It merges the settings below into JSON
+settings files; for JSONC with comments or trailing commas, merge them manually.
+Quit VS Code, reopen from KDE or run `./desktop.sh vscode`, accept the
+extension's backup prompt and run
 **Custom UI Style: Reload**. Repeat the reload after changing imported CSS
 or JS, or after a VS Code update.
 

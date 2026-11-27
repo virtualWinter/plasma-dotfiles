@@ -37,6 +37,8 @@ Actions:
   capture        Snapshot themes, icons, widgets and settings into this repo
   install        Restore the snapshot (run from a TTY with Plasma stopped)
   deps           Install required packages and the AppGrid widget
+  vscode-setup   Install VS Code styling without restoring Plasma
+  vscode [args]  Launch the writable VS Code copy (forwards editor arguments)
 
 Options:
   --dry-run      With install: show what would be replaced, change nothing
@@ -444,6 +446,7 @@ install_all() {
     done < "$manifest"
   fi
 
+  if [[ -x /usr/share/code/bin/code ]]; then setup_vscode; fi
   missing_widgets
   printf 'Restore complete. Log in to Plasma.\n'
 }
@@ -470,11 +473,67 @@ deps() {
   fi
 }
 
+prepare_vscode() (
+  set -e
+  local src=/usr/share/code dst=$data/plasma-vscode stamp tmp
+  [[ -x $src/bin/code ]] || die "Install VS Code under $src first."
+  stamp=$(jq -er '.commit | strings | select(length > 0)' "$src/resources/app/product.json")
+  mkdir -p "$data"
+  exec 9>"$dst.lock"
+  flock 9
+  if [[ ! -f $dst/.package-commit || $(<"$dst/.package-commit") != "$stamp" ]]; then
+    [[ ! -e $dst || -f $dst/.package-commit ]] || die "Unmanaged directory: $dst"
+    tmp=$(mktemp -d "${dst}.XXXXXX")
+    trap 'rm -rf -- "$tmp"' EXIT
+    tar -C "$src" --exclude='./resources/app/node-compile-cache' -cf - . | tar -C "$tmp" -xf -
+    printf '%s\n' "$stamp" > "$tmp/.package-commit"
+    rm -rf -- "$dst"
+    mv "$tmp" "$dst"
+  fi
+)
+
+setup_vscode() {
+  local settings=$cfg/Code/User/settings.json bin=$home/.local/bin/plasma-vscode
+  local tmp src input=/dev/null
+  prepare_vscode
+  mkdir -p "$(dirname "$settings")" "$data/applications"
+  install -Dm755 "$repo/desktop.sh" "$bin"
+  install -m644 "$repo/vscode-chrome.css" "$cfg/Code/plasma-chrome.css"
+  if [[ ! -e $settings ]] || jq -e 'type == "object"' "$settings" >/dev/null 2>&1; then
+    tmp=$(mktemp "${settings}.XXXXXX")
+    [[ ! -f $settings ]] || input=$settings
+    jq -n --slurpfile existing "$input" \
+      '($existing[0] // {}) | .["window.titleBarStyle"]="custom" |
+       .["window.controlsStyle"]="custom" | .["window.customTitleBarVisibility"]="auto" |
+       .["window.menuBarVisibility"]="toggle" |
+       .["custom-ui-style.electron"] += {transparent:true,backgroundColor:"#00000000"} |
+       .["custom-ui-style.external.imports"] |= ((. // []) as $a |
+       "file://${userHome}/.config/Code/plasma-chrome.css" as $url |
+       if ($a | index($url)) == null then $a + [$url] else $a end)' > "$tmp"
+    mv "$tmp" "$settings"
+  else
+    printf 'VS Code settings contain JSONC; merge the README settings manually.\n'
+  fi
+  for src in /usr/share/applications/com.microsoft.VSCode*.desktop; do
+    [[ -f $src ]] || continue
+    awk -v bin="$bin" '/^Exec=code( |$)/ {$0="Exec=\"" bin "\"" substr($0,10)} {print}' \
+      "$src" > "$data/applications/${src##*/}"
+  done
+  "$data/plasma-vscode/bin/code" --install-extension subframe7536.custom-ui-style
+  printf 'Quit VS Code, reopen from KDE, and run Custom UI Style: Reload.\n'
+}
+
+if [[ ${0##*/} == plasma-vscode || ${1:-} == vscode ]]; then
+  [[ ${0##*/} == plasma-vscode ]] || shift
+  prepare_vscode
+  exec "$data/plasma-vscode/bin/code" "$@"
+fi
+
 action=""
 dry=0
 for arg in "$@"; do
   case $arg in
-    capture | install | deps) action=$arg ;;
+    capture | install | deps | vscode-setup) action=$arg ;;
     --dry-run) dry=1 ;;
     -h | --help) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
@@ -485,5 +544,6 @@ case $action in
   capture) capture ;;
   install) install_all "$dry" ;;
   deps) deps ;;
+  vscode-setup) setup_vscode ;;
   *) usage >&2; exit 2 ;;
 esac
