@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.2.0
+ * @version 1.3.0
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -319,4 +319,27 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   background-color: var(--pl-window);
   border-color: transparent !important;
   box-shadow: none !important;
+}
+
+/* The message pane is a #141414 card with a rounded top-left corner, the
+   same treatment the editor pane gets in VS Code and OpenCode. */
+[class*="chat_"],
+[class*="page_"] {
+  --background-base-lower: var(--pl-view);
+  --background-base-lowest: var(--pl-view);
+}
+
+[class*="chat_"] {
+  background-color: var(--pl-view);
+  border-top-left-radius: 8px;
+}
+
+[class*="page_"] > [class*="container_"] {
+  border-top-left-radius: 8px;
+}
+
+/* The pane header paints its own surface, so restate the colour there. */
+[class*="chat_"] > [class*="subtitleContainer_"] > *,
+[class*="page_"] > [class*="container_"] > [class*="container_"] {
+  background: var(--pl-view) !important;
 }
