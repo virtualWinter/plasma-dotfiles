@@ -217,6 +217,9 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 .platform-linux [class*="winButton_"]:active::after { transform: scale(.88); }
 .platform-linux [class*="bar_"] :is(button, a, [role="button"]) { -webkit-app-region: no-drag; }
 
+/* The history arrows duplicate the window buttons on this layout. */
+[class*="backForwardButtons_"] { display: none !important; }
+
 /* Legacy window chrome */
 [class*="titleBar_"],
 [class*="typeWindows_"] {
