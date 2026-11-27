@@ -7,6 +7,9 @@ body:has(.monaco-workbench:not(.fullscreen):not(.maximized)) {
   background: #101010 !important;
   color: #dfdfdf !important;
 }
+.monaco-workbench .part.titlebar .titlebar-left > .window-appicon {
+  display: none;
+}
 .monaco-workbench .titlebar-container:has(.window-controls-container .window-icon) {
   position: relative;
   box-sizing: border-box;
