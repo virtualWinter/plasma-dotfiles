@@ -513,10 +513,12 @@ setup_vscode() {
   if [[ ! -e $settings ]] || jq -e 'type == "object"' "$settings" >/dev/null 2>&1; then
     tmp=$(mktemp "${settings}.XXXXXX")
     [[ ! -f $settings ]] || input=$settings
-    jq -n --slurpfile existing "$input" \
+    jq -n --slurpfile existing "$input" --slurpfile palette "$repo/vscode-colors.json" \
       '($existing[0] // {}) | .["window.titleBarStyle"]="custom" |
        .["window.controlsStyle"]="custom" | .["window.customTitleBarVisibility"]="auto" |
        .["window.menuStyle"]="native" | .["window.menuBarVisibility"]="classic" |
+       .["workbench.colorCustomizations"] += $palette[0] |
+       .["window.commandCenter"]=false | .["workbench.layoutControl.enabled"]=false |
        .["custom-ui-style.electron"] += {transparent:true,backgroundColor:"#00000000"} |
        .["custom-ui-style.external.imports"] |= ((. // []) as $a |
        "file://${userHome}/.config/Code/plasma-chrome.css" as $url |
