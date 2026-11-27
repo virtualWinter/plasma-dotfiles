@@ -539,6 +539,10 @@ setup_vscode() {
 if [[ ${0##*/} == plasma-vscode || ${1:-} == vscode ]]; then
   [[ ${0##*/} == plasma-vscode ]] || shift
   prepare_vscode
+  # Give Plasma's registrar an X11 window ID to associate with the menu.
+  if [[ ${XDG_SESSION_TYPE:-} == wayland && -n ${DISPLAY:-} ]]; then
+    exec "$data/plasma-vscode/bin/code" --ozone-platform=x11 "$@"
+  fi
   exec "$data/plasma-vscode/bin/code" "$@"
 fi
 
