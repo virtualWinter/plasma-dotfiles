@@ -1,14 +1,50 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.0.0
+ * @version 1.1.0
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
 :root,
-.theme-dark,
-.theme-light {
+.visual-refresh body,
+html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-profile-theme) {
   color-scheme: dark;
+
+  /* MateriaDarkGraphite: window, complementary panel, view and button. */
+  --pl-window: #101010;
+  --pl-panel: #181818;
+  --pl-view: #1e1e1e;
+  --pl-button: #2e2e2e;
+  --pl-accent: #0097a7;
+  --pl-ink: #080e0f;
+  --background-base-lower: var(--pl-panel);
+  --chat-background: var(--pl-view);
+  --chat-background-default: var(--pl-view);
+  --chat-input-container-background: var(--pl-view);
+  --chat-border: #383838;
+  --card-background-default: var(--pl-panel);
+  --activity-card-background: var(--pl-panel);
+  --autocomplete-bg: var(--pl-view);
+  --modal-background: var(--pl-panel);
+  --modal-footer-background: var(--pl-window);
+  --input-background: var(--pl-window);
+  --input-background-default: var(--pl-window);
+  --input-border-default: #444;
+  --input-placeholder-text: #aaa;
+  --control-primary-background-default: var(--pl-accent);
+  --control-primary-background-hover: #24abba;
+  --control-primary-background-active: #00909f;
+  --control-primary-text-default: var(--pl-ink);
+  --control-primary-text-hover: var(--pl-ink);
+  --control-primary-text-active: var(--pl-ink);
+  --control-secondary-background-default: var(--pl-button);
+  --control-secondary-background-hover: #383838;
+  --control-secondary-background-active: #414141;
+  --control-secondary-text-default: #dfdfdf;
+  --icon-default: #c6c6c6;
+  --icon-muted: #969696;
+  --background-message-hover: rgb(255 255 255 / 3%);
+  --text-feedback-positive: #80c99a;
 
   /* Legacy Discord colour tokens */
   --background-primary: #101010;
@@ -27,8 +63,8 @@
   --background-modifier-accent: rgba(255, 255, 255, 0.07);
 
   /* Current Discord design tokens */
-  --background-base-lowest: #0b0b0b;
-  --background-base-low: #101010;
+  --background-base-lowest: var(--pl-window);
+  --background-base-low: var(--pl-view);
   --background-base: #161616;
   --background-surface-high: #1a1a1a;
   --background-surface-higher: #1f1f1f;
@@ -70,7 +106,7 @@
   --button-filled-brand-background: #0097a7;
   --button-filled-brand-background-hover: #00838f;
   --button-filled-brand-background-active: #006f78;
-  --button-filled-brand-text: #ffffff;
+  --button-filled-brand-text: var(--pl-ink);
   --button-filled-brand-border: transparent;
   --button-outline-brand-text: #4dd0e1;
   --button-outline-brand-border: #0097a7;
@@ -85,8 +121,8 @@
   --background-mod-selected: rgba(0, 151, 167, 0.16);
   --focus-primary: #0097a7;
   --info-positive-text: #dfdfdf;
-  --status-positive: #4db6ac;
-  --status-positive-background: #0097a7;
+  --status-positive: #64b783;
+  --status-positive-background: #39764f;
   --status-danger: #ef5350;
   --status-warning: #ffb300;
 
@@ -150,26 +186,26 @@
 
 /* The Add Friend tab and primary buttons hardcode Discord blurple */
 [class*="addFriend_"] {
-  background-color: #0097a7 !important;
+  background-color: var(--pl-accent) !important;
+  color: var(--pl-ink) !important;
 }
 
 [class*="addFriend_"]:hover {
-  background-color: #00838f !important;
+  background-color: #24abba !important;
 }
 
-button[class*="primary_"],
-[class*="button_"][class*="primary_"] {
-  background-color: #0097a7 !important;
+/* Frame only the composer, not attachments, avatars or message content. */
+[class*="channelTextArea_"] [class*="scrollableContainer_"] {
+  background-color: var(--pl-window);
+  box-shadow: inset 0 0 0 1px #414141;
 }
 
-button[class*="primary_"]:hover,
-[class*="button_"][class*="primary_"]:hover {
-  background-color: #00838f !important;
+[class*="channelTextArea_"]:focus-within [class*="scrollableContainer_"] {
+  box-shadow: inset 0 0 0 1px var(--pl-accent);
 }
 
-button[class*="primary_"]:active,
-[class*="button_"][class*="primary_"]:active {
-  background-color: #006f78 !important;
+[class*="menu_"][role="menu"], [role="dialog"] [class*="footer_"] {
+  border: 1px solid var(--border-strong);
 }
 
 /* Tabs, sidebar rows and activity cards */
@@ -203,11 +239,6 @@ button[class*="primary_"]:active,
 [class*="lookFilled_"][class*="colorBrand_"]:active,
 [class*="colorBrand_"][class*="lookFilled_"]:active {
   background-color: #006f78 !important;
-}
-
-[class*="numberBadge_"],
-[class*="lowerBadge_"] {
-  background-color: #0097a7 !important;
 }
 
 [class*="modeSelected_"] {
