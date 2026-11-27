@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.1.0
+ * @version 1.2.0
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -10,14 +10,14 @@
 html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-profile-theme) {
   color-scheme: dark;
 
-  /* MateriaDarkGraphite: window, complementary panel, view and button. */
+  /* Same surface hierarchy as the VS Code and OpenCode windows. */
   --pl-window: #101010;
-  --pl-panel: #181818;
-  --pl-view: #1e1e1e;
-  --pl-button: #2e2e2e;
+  --pl-panel: #1c1c1c;
+  --pl-view: #141414;
+  --pl-button: #282828;
   --pl-accent: #0097a7;
-  --pl-ink: #080e0f;
-  --background-base-lower: var(--pl-panel);
+  --pl-ink: #eeeeee;
+  --background-base-lower: var(--pl-window);
   --chat-background: var(--pl-view);
   --chat-background-default: var(--pl-view);
   --chat-input-container-background: var(--pl-view);
@@ -27,13 +27,13 @@ html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-
   --autocomplete-bg: var(--pl-view);
   --modal-background: var(--pl-panel);
   --modal-footer-background: var(--pl-window);
-  --input-background: var(--pl-window);
-  --input-background-default: var(--pl-window);
-  --input-border-default: #444;
+  --input-background: #1e1e1e;
+  --input-background-default: #1e1e1e;
+  --input-border-default: #303030;
   --input-placeholder-text: #aaa;
-  --control-primary-background-default: var(--pl-accent);
-  --control-primary-background-hover: #24abba;
-  --control-primary-background-active: #00909f;
+  --control-primary-background-default: #24565b;
+  --control-primary-background-hover: #30686d;
+  --control-primary-background-active: #20494d;
   --control-primary-text-default: var(--pl-ink);
   --control-primary-text-hover: var(--pl-ink);
   --control-primary-text-active: var(--pl-ink);
@@ -47,9 +47,9 @@ html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-
   --text-feedback-positive: #80c99a;
 
   /* Legacy Discord colour tokens */
-  --background-primary: #101010;
+  --background-primary: var(--pl-view);
   --background-primary-alt: #0d0d0d;
-  --background-secondary: #161616;
+  --background-secondary: var(--pl-window);
   --background-secondary-alt: #101010;
   --background-tertiary: #0b0b0b;
   --background-accent: #0097a7;
@@ -59,7 +59,7 @@ html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-
   --background-mobile-secondary: #161616;
   --background-modifier-hover: rgba(255, 255, 255, 0.04);
   --background-modifier-active: rgba(255, 255, 255, 0.07);
-  --background-modifier-selected: rgba(0, 151, 167, 0.18);
+  --background-modifier-selected: var(--pl-button);
   --background-modifier-accent: rgba(255, 255, 255, 0.07);
 
   /* Current Discord design tokens */
@@ -79,7 +79,7 @@ html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-
   --text-muted: #929292;
   --text-subtle: #929292;
   --text-strong: #ffffff;
-  --text-link: #4dd0e1;
+  --text-link: #80c5ca;
   --header-primary: #ffffff;
   --header-secondary: #b3b3b3;
   --interactive-normal: #b8b8b8;
@@ -103,9 +103,9 @@ html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-
   --brand-color: #0097a7;
   --brand-hover: #00838f;
   --brand-active: #006f78;
-  --button-filled-brand-background: #0097a7;
-  --button-filled-brand-background-hover: #00838f;
-  --button-filled-brand-background-active: #006f78;
+  --button-filled-brand-background: var(--control-primary-background-default);
+  --button-filled-brand-background-hover: var(--control-primary-background-hover);
+  --button-filled-brand-background-active: var(--control-primary-background-active);
   --button-filled-brand-text: var(--pl-ink);
   --button-filled-brand-border: transparent;
   --button-outline-brand-text: #4dd0e1;
@@ -118,7 +118,7 @@ html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-
   --bg-mod-strong: rgba(255, 255, 255, 0.08);
   --bg-surface-overlay: #1a1a1a;
   --bg-surface-raised: #1a1a1a;
-  --background-mod-selected: rgba(0, 151, 167, 0.16);
+  --background-mod-selected: var(--pl-button);
   --focus-primary: #0097a7;
   --info-positive-text: #dfdfdf;
   --status-positive: #64b783;
@@ -247,18 +247,18 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 
 /* The Add Friend tab and primary buttons hardcode Discord blurple */
 [class*="addFriend_"] {
-  background-color: var(--pl-accent) !important;
+  background-color: var(--control-primary-background-default) !important;
   color: var(--pl-ink) !important;
 }
 
 [class*="addFriend_"]:hover {
-  background-color: #24abba !important;
+  background-color: var(--control-primary-background-hover) !important;
 }
 
 /* Frame only the composer, not attachments, avatars or message content. */
 [class*="channelTextArea_"] [class*="scrollableContainer_"] {
-  background-color: var(--pl-window);
-  box-shadow: inset 0 0 0 1px #414141;
+  background-color: var(--input-background);
+  box-shadow: inset 0 0 0 1px var(--input-border-default);
 }
 
 [class*="channelTextArea_"]:focus-within [class*="scrollableContainer_"] {
@@ -272,7 +272,7 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 /* Tabs, sidebar rows and activity cards */
 [class*="tabBar_"] [class*="selected_"],
 [class*="interactiveSelected_"] {
-  background-color: rgba(0, 151, 167, 0.18) !important;
+  background-color: var(--pl-button) !important;
 }
 
 [class*="interactiveSelected_"] [class*="name_"] {
@@ -289,24 +289,31 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 /* Hardcoded brand surfaces that ignore the colour variables */
 [class*="lookFilled_"][class*="colorBrand_"],
 [class*="colorBrand_"][class*="lookFilled_"] {
-  background-color: #0097a7 !important;
+  background-color: var(--control-primary-background-default) !important;
 }
 
 [class*="lookFilled_"][class*="colorBrand_"]:hover,
 [class*="colorBrand_"][class*="lookFilled_"]:hover {
-  background-color: #00838f !important;
+  background-color: var(--control-primary-background-hover) !important;
 }
 
 [class*="lookFilled_"][class*="colorBrand_"]:active,
 [class*="colorBrand_"][class*="lookFilled_"]:active {
-  background-color: #006f78 !important;
+  background-color: var(--control-primary-background-active) !important;
 }
 
 [class*="modeSelected_"] {
-  background-color: rgba(0, 151, 167, 0.16) !important;
+  background-color: var(--pl-button) !important;
 }
 
 [class*="modeSelected_"] [class*="name_"],
 [class*="modeSelected_"] [class*="icon_"] {
   color: #ffffff !important;
+}
+
+/* Let the surface change mark the edge of the navigation, as in Explorer. */
+#app-mount :is([class*="guilds_"], [class*="sidebarList_"], [class*="privateChannels_"]) {
+  background-color: var(--pl-window);
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
