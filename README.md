@@ -70,15 +70,22 @@ the patch; re-run the installer and the theme stays in place.
 
 ## Restore on a new machine
 
-For VS Code to use the same window corners and traffic lights as Plasma,
-add these entries to **Preferences: Open User Settings (JSON)** and restart
-VS Code. KWin draws the frame using the active Aurorae decoration. The menu
-is available with `Alt` without reserving a second row.
+For Discord-style window corners and traffic lights in VS Code on Arch,
+install [Custom UI Style](https://github.com/subframe7536/vscode-custom-ui-style)
+(`code --install-extension subframe7536.custom-ui-style`), copy
+`vscode-chrome.css` to `~/.config/Code/plasma-chrome.css`, and merge these
+entries into your user settings. Quit VS Code, launch `./vscode-chrome.sh`
+to use a writable user copy, accept the extension's backup prompt and run
+**Custom UI Style: Reload**. Repeat the reload after changing imported CSS
+or JS, or after a VS Code update.
 
 ```json
 {
-  "window.titleBarStyle": "native",
-  "window.customTitleBarVisibility": "never",
+  "window.titleBarStyle": "custom",
+  "window.controlsStyle": "custom",
+  "window.customTitleBarVisibility": "auto",
+  "custom-ui-style.electron": { "transparent": true, "backgroundColor": "#00000000" },
+  "custom-ui-style.external.imports": ["file://${userHome}/.config/Code/plasma-chrome.css"],
   "window.menuBarVisibility": "toggle"
 }
 ```
