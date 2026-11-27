@@ -156,6 +156,23 @@ html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-
   --radius-xxl: 3px;
 }
 
+/* Utterly-Round-Dark-Solid's Aurorae corner spans 10 logical pixels.
+   Keep the Electron canvas clear and paint only inside the window shape. */
+html.platform-linux, .platform-linux body, body.platform-linux {
+  background: transparent !important;
+}
+.platform-linux #app-mount {
+  background: var(--pl-window);
+  clip-path: inset(0 round 10px);
+}
+.platform-linux:has(:is(.maximized, :fullscreen)) #app-mount,
+.platform-linux.maximized #app-mount {
+  clip-path: none;
+}
+@media (display-mode: fullscreen) {
+  .platform-linux #app-mount { clip-path: none; }
+}
+
 /* Put the real window buttons beside navigation in Discord's existing bar. */
 .platform-linux [class*="bar_"]:has(> [class*="trailing_"] [class*="winButtons_"]) {
   position: relative;

@@ -4,7 +4,7 @@
   ],
   "nativeTitleBar": false,
   "frameless": false,
-  "transparent": false,
+  "transparent": true,
   "windowsMaterial": "none",
   "disableMinSize": false
 }
