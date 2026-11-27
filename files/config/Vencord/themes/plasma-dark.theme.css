@@ -156,7 +156,46 @@ html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-
   --radius-xxl: 3px;
 }
 
-/* Flat window chrome, if Discord draws its own titlebar */
+/* Put the real window buttons beside navigation in Discord's existing bar. */
+.platform-linux [class*="bar_"]:has(> [class*="trailing_"] [class*="winButtons_"]) {
+  position: relative;
+  padding-inline-start: 76px;
+  background: var(--pl-window);
+  -webkit-app-region: drag;
+}
+.platform-linux [class*="bar_"] [class*="winButtons_"] {
+  position: absolute;
+  inset-inline-start: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 0;
+  -webkit-app-region: no-drag;
+}
+.platform-linux [class*="winButtons_"]::before { display: none; }
+.platform-linux [class*="winButtons_"] [class*="winButton_"] {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 24px;
+  background: transparent;
+}
+.platform-linux [class*="winButton_"] > svg { display: none; }
+.platform-linux [class*="winButton_"]::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #4caf50;
+}
+.platform-linux [class*="winButtonMinMax_"]:first-child::after { background: #ff9800; }
+.platform-linux [class*="winButtonClose_"] { order: -1; }
+.platform-linux [class*="winButtonClose_"]::after { background: #f44336; }
+.platform-linux [class*="winButton_"]:hover::after { filter: brightness(1.2); }
+.platform-linux [class*="winButton_"]:active::after { transform: scale(.88); }
+.platform-linux [class*="bar_"] :is(button, a, [role="button"]) { -webkit-app-region: no-drag; }
+
+/* Legacy window chrome */
 [class*="titleBar_"],
 [class*="typeWindows_"] {
   background: var(--background-base-lowest) !important;

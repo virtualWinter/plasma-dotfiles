@@ -2,7 +2,7 @@
   "enabledThemes": [
     "plasma-dark.theme.css"
   ],
-  "nativeTitleBar": true,
+  "nativeTitleBar": false,
   "frameless": false,
   "transparent": false,
   "windowsMaterial": "none",
