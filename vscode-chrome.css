@@ -1,4 +1,10 @@
 /* The canvas is clear; only the workbench paints the window. */
+.monaco-workbench .part:is(.sidebar, .activitybar) {
+  --modern-ui-floating-card-edge-color: transparent !important;
+  --modern-ui-floating-card-stroke-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
 html, body { background: transparent !important; }
 body:has(.monaco-workbench:not(.fullscreen):not(.maximized)) {
   clip-path: inset(0 round 10px);
