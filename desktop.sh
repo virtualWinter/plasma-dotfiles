@@ -490,6 +490,17 @@ prepare_vscode() (
     rm -rf -- "$dst"
     mv "$tmp" "$dst"
   fi
+  # Code 1.147 ignores an explicit native menu on Linux with custom chrome.
+  # Also update the style loader's baselines so Reload preserves this choice.
+  if [[ ! -e $dst/.plasma-appmenu ]]; then
+    local out=$dst/resources/app/out file
+    for file in "$out"/mainImpl{,.custom-ui-style}.js \
+      "$out"/vs/workbench/workbench.desktop.main{,.custom-ui-style}.js; do
+      [[ -f $file ]] || continue
+      sed -Ei 's/menuStyle==="native"\?!\(![[:alnum:]_$]+&&!e\)/menuStyle==="native"?true/' "$file"
+    done
+    touch "$dst/.plasma-appmenu"
+  fi
 )
 
 setup_vscode() {
@@ -505,7 +516,7 @@ setup_vscode() {
     jq -n --slurpfile existing "$input" \
       '($existing[0] // {}) | .["window.titleBarStyle"]="custom" |
        .["window.controlsStyle"]="custom" | .["window.customTitleBarVisibility"]="auto" |
-       .["window.menuBarVisibility"]="toggle" |
+       .["window.menuStyle"]="native" | .["window.menuBarVisibility"]="classic" |
        .["custom-ui-style.electron"] += {transparent:true,backgroundColor:"#00000000"} |
        .["custom-ui-style.external.imports"] |= ((. // []) as $a |
        "file://${userHome}/.config/Code/plasma-chrome.css" as $url |

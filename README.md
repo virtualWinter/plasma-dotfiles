@@ -88,9 +88,13 @@ or JS, or after a VS Code update.
   "window.customTitleBarVisibility": "auto",
   "custom-ui-style.electron": { "transparent": true, "backgroundColor": "#00000000" },
   "custom-ui-style.external.imports": ["file://${userHome}/.config/Code/plasma-chrome.css"],
-  "window.menuBarVisibility": "toggle"
+  "window.menuStyle": "native",
+  "window.menuBarVisibility": "classic"
 }
 ```
+
+The launcher adjusts VS Code's user-local copy so an explicit native menu
+can be exported to Plasma's Global Menu widget alongside the custom title bar.
 
 1. Log into Plasma once so `~/.config` and the activity exist, then log out.
 2. Switch to a TTY (`Ctrl+Alt+F3`) and log in there. Plasma must not be
