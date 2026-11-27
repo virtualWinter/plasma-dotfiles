@@ -70,6 +70,19 @@ the patch; re-run the installer and the theme stays in place.
 
 ## Restore on a new machine
 
+For VS Code to use the same window corners and traffic lights as Plasma,
+add these entries to **Preferences: Open User Settings (JSON)** and restart
+VS Code. KWin draws the frame using the active Aurorae decoration. The menu
+is available with `Alt` without reserving a second row.
+
+```json
+{
+  "window.titleBarStyle": "native",
+  "window.customTitleBarVisibility": "never",
+  "window.menuBarVisibility": "toggle"
+}
+```
+
 1. Log into Plasma once so `~/.config` and the activity exist, then log out.
 2. Switch to a TTY (`Ctrl+Alt+F3`) and log in there. Plasma must not be
    running, otherwise it rewrites the panel layout on shutdown.
