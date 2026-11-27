@@ -163,6 +163,9 @@ html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-
   background: var(--pl-window);
   -webkit-app-region: drag;
 }
+.platform-linux [class*="bar_"]:has([class*="winButtons_"]) > [class*="trailing_"] {
+  position: static;
+}
 .platform-linux [class*="bar_"] [class*="winButtons_"] {
   position: absolute;
   inset-inline-start: 4px;
