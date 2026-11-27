@@ -159,7 +159,9 @@ html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-
 /* Put the real window buttons beside navigation in Discord's existing bar. */
 .platform-linux [class*="bar_"]:has(> [class*="trailing_"] [class*="winButtons_"]) {
   position: relative;
-  padding-inline-start: 76px;
+  --pl-bar-inset: 6px;
+  --pl-window-button-width: 23px;
+  padding-inline: calc(2 * var(--pl-bar-inset) + 3 * var(--pl-window-button-width)) var(--pl-bar-inset);
   background: var(--pl-window);
   -webkit-app-region: drag;
 }
@@ -168,7 +170,7 @@ html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-
 }
 .platform-linux [class*="bar_"] [class*="winButtons_"] {
   position: absolute;
-  inset-inline-start: 4px;
+  inset-inline-start: var(--pl-bar-inset);
   top: 50%;
   transform: translateY(-50%);
   display: flex;
@@ -179,7 +181,7 @@ html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-
 .platform-linux [class*="winButtons_"] [class*="winButton_"] {
   display: grid;
   place-items: center;
-  width: 23px;
+  width: var(--pl-window-button-width, 23px);
   height: 24px;
   background: transparent;
 }
