@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.8.0
+ * @version 1.8.1
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -353,6 +353,11 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   display: none;
 }
 
+/* Discord leaves a leading scroll spacer even without the search row. */
+#app-mount [class*="privateChannels_"] [aria-hidden="true"]:first-child:has(+ [class*="friendsButtonContainer_"]) {
+  display: none;
+}
+
 #app-mount [class*="privateChannels_"] [class*="friendsButtonContainer_"] {
   position: relative;
   height: 0;
@@ -368,7 +373,7 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 #app-mount [class*="privateChannels_"] li:has(a[href="/channels/@me"]) {
   position: absolute;
   top: 0;
-  inset-inline-end: calc(var(--home-gutter) + 36px);
+  inset-inline-end: calc(var(--home-gutter) + 10px + 2 * var(--home-control-size) + 8px);
   margin: 0;
   width: var(--home-control-size);
   max-width: none;
@@ -411,6 +416,10 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 }
 
 #app-mount [class*="privateChannels_"] [class*="privateChannelsHeaderContainer_"] {
+  box-sizing: border-box;
+  height: var(--home-control-size);
+  align-items: center;
+  padding-block: 0;
   padding-inline: calc(var(--home-gutter) + 10px);
   border-top: 0;
 }
