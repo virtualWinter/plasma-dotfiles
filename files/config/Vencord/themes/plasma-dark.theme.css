@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.7.0
+ * @version 1.8.0
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -346,29 +346,18 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 
 #app-mount [class*="privateChannels_"] {
   --home-gutter: 8px;
-  --home-control-size: 30px;
+  --home-control-size: 24px;
 }
 
 #app-mount [class*="privateChannels_"] [class*="searchBar_"] {
-  anchor-name: --home-search-row;
-  box-sizing: border-box;
-  height: var(--home-control-size);
-  min-height: var(--home-control-size);
-  margin: 0 var(--home-gutter) 10px;
-  padding-block: 0;
-  padding-inline: 0 var(--home-control-size);
-  background: var(--input-background);
-  border: 0;
-  box-shadow: none;
+  display: none;
 }
 
 #app-mount [class*="privateChannels_"] [class*="friendsButtonContainer_"] {
-  position: fixed;
-  position-anchor: --home-search-row;
-  top: anchor(center);
-  right: anchor(right);
-  transform: translateY(-50%);
-  width: var(--home-control-size);
+  position: relative;
+  height: 0;
+  min-height: 0;
+  overflow: visible;
   z-index: 2;
 }
 
@@ -376,27 +365,12 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   display: none;
 }
 
-#app-mount [class*="privateChannels_"] [class*="searchBar_"] > button {
-  height: var(--home-control-size);
-  min-height: var(--home-control-size);
-  max-height: var(--home-control-size);
-  justify-content: flex-start;
-  text-align: start;
-  padding-inline: 10px;
-  background: transparent !important;
-  color: var(--text-muted);
-  font-weight: 400;
-  border: 0;
-  box-shadow: none;
-}
-
-#app-mount [class*="privateChannels_"] [class*="searchBar_"] > button > [class*="buttonChildrenWrapper_"] {
-  justify-content: flex-start;
-}
-
 #app-mount [class*="privateChannels_"] li:has(a[href="/channels/@me"]) {
+  position: absolute;
+  top: 0;
+  inset-inline-end: calc(var(--home-gutter) + 36px);
   margin: 0;
-  width: 100%;
+  width: var(--home-control-size);
   max-width: none;
   padding: 0;
 }
