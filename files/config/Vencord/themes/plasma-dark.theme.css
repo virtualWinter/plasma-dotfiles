@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.9.3
+ * @version 1.9.4
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -340,8 +340,17 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   border-top-width: 0;
 }
 
+#app-mount main[aria-label="Friends"] > section:has([role="tablist"]) {
+  padding: 8px;
+}
+
 #app-mount main[aria-label="Friends"] > section [role="tablist"] {
-  padding-inline-start: 8px;
+  padding: 0;
+  gap: 8px;
+}
+
+#app-mount main[aria-label="Friends"] > section [role="tablist"] > [role="tab"] {
+  margin-inline: 0;
 }
 
 #app-mount main[aria-label="Friends"] > section [role="tablist"] > [role="tab"]:first-child {
