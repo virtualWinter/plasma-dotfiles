@@ -336,8 +336,8 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 }
 
 /* Keep the Home sidebar focused on conversations. */
-#app-mount [class*="content_"]:has([class*="privateChannels_"]) [class*="guilds_"] [class*="scroller_"]:has([data-list-item-id="guildsnav___home"]) {
-  padding-top: 5px;
+#app-mount [class*="sidebar_"]:has([class*="privateChannels_"]) > [class*="guilds_"] {
+  margin-top: 5px;
 }
 
 #app-mount main[aria-label="Friends"] > section [class*="children_"] > [class*="iconWrapper_"]:first-child {
