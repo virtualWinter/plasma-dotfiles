@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.9.2
+ * @version 1.9.3
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -338,6 +338,14 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 /* Keep the Home sidebar focused on conversations. */
 #app-mount [class*="sidebarList_"]:has([class*="privateChannels_"]) {
   border-top-width: 0;
+}
+
+#app-mount main[aria-label="Friends"] > section [role="tablist"] {
+  padding-inline-start: 8px;
+}
+
+#app-mount main[aria-label="Friends"] > section [role="tablist"] > [role="tab"]:first-child {
+  border-top-left-radius: 8px !important;
 }
 
 #app-mount main[aria-label="Friends"] > section [class*="children_"] > :is([class*="iconWrapper_"]:first-child, [class*="titleWrapper_"], [class*="titleWrapper_"] + svg:has(+ [role="tablist"])) {
