@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.6.0
+ * @version 1.6.1
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -341,10 +341,25 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 }
 
 #app-mount [class*="privateChannels_"] [class*="searchBar_"] {
-  padding-inline: var(--home-gutter);
+  anchor-name: --home-search-row;
+  padding-inline: var(--home-gutter) 106px;
   background: transparent;
   border: 0;
   box-shadow: none;
+}
+
+#app-mount [class*="privateChannels_"] [class*="friendsButtonContainer_"] {
+  position: fixed;
+  position-anchor: --home-search-row;
+  top: anchor(center);
+  right: calc(anchor(right) + var(--home-gutter));
+  transform: translateY(-50%);
+  width: 90px;
+  z-index: 2;
+}
+
+#app-mount [class*="privateChannels_"] [class*="sectionDivider_"] {
+  display: none;
 }
 
 #app-mount [class*="privateChannels_"] [class*="searchBar_"] > button {
@@ -363,7 +378,8 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 }
 
 #app-mount [class*="privateChannels_"] li:has(a[href="/channels/@me"]) {
-  margin-inline: var(--home-gutter);
+  margin: 0;
+  width: 100%;
   max-width: none;
 }
 
