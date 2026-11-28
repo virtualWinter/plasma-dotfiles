@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.5.4
+ * @version 1.5.5
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -333,6 +333,11 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   background-color: var(--pl-window);
   border-color: transparent !important;
   box-shadow: none !important;
+}
+
+/* Keep the Home sidebar focused on conversations. */
+[class*="privateChannels_"] li:has(a:is([href="/library"], [href="/store"], [href="/shop"], [href="/quest-home"])) {
+  display: none;
 }
 
 /* Clip the banner and its overlaid header together at the server rail. */
