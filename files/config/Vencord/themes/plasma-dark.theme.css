@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.3.0
+ * @version 1.3.1
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -331,11 +331,17 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 
 [class*="chat_"] {
   background-color: var(--pl-view);
-  border-top-left-radius: 8px;
 }
 
+[class*="content_"] > [class*="page_"] {
+  border-left: 0;
+}
+
+[class*="chat_"],
 [class*="page_"] > [class*="container_"] {
-  border-top-left-radius: 8px;
+  border-top-left-radius: 12px;
+  border-left: 1px solid #202020;
+  border-top: 1px solid #282828;
 }
 
 /* The pane header paints its own surface, so restate the colour there. */
