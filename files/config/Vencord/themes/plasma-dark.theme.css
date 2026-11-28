@@ -1,13 +1,14 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.9.9
+ * @version 1.10.0
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
 :root,
 .visual-refresh body,
-html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-profile-theme) {
+/* Let Discord pair light profile surfaces with their native text colours. */
+html :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(.custom-profile-theme, [class*="user-profile-"].theme-light, [class*="user-profile-"] .theme-light, .custom-profile-theme .theme-light) {
   color-scheme: dark;
 
   /* Same surface hierarchy as the VS Code and OpenCode windows. */
