@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.5.5
+ * @version 1.6.0
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -336,6 +336,42 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 }
 
 /* Keep the Home sidebar focused on conversations. */
+#app-mount [class*="privateChannels_"] {
+  --home-gutter: 8px;
+}
+
+#app-mount [class*="privateChannels_"] [class*="searchBar_"] {
+  padding-inline: var(--home-gutter);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+#app-mount [class*="privateChannels_"] [class*="searchBar_"] > button {
+  justify-content: flex-start;
+  text-align: start;
+  padding-inline: 10px;
+  background: var(--input-background) !important;
+  color: var(--text-muted);
+  font-weight: 400;
+  border: 0;
+  box-shadow: none;
+}
+
+#app-mount [class*="privateChannels_"] [class*="searchBar_"] > button > [class*="buttonChildrenWrapper_"] {
+  justify-content: flex-start;
+}
+
+#app-mount [class*="privateChannels_"] li:has(a[href="/channels/@me"]) {
+  margin-inline: var(--home-gutter);
+  max-width: none;
+}
+
+#app-mount [class*="privateChannels_"] [class*="privateChannelsHeaderContainer_"] {
+  padding-inline: calc(var(--home-gutter) + 10px);
+  border-top: 0;
+}
+
 [class*="privateChannels_"] li:has(a:is([href="/library"], [href="/store"], [href="/shop"], [href="/quest-home"])) {
   display: none;
 }
