@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.4.1
+ * @version 1.5.0
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -235,7 +235,6 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 [class*="embed_"],
 [class*="card_"],
 [class*="searchBar_"],
-[class*="channelTextArea_"] [class*="scrollableContainer_"],
 [class*="contentWrapper_"] {
   border-radius: 3px !important;
 }
@@ -258,20 +257,55 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   background-color: var(--control-primary-background-hover) !important;
 }
 
-/* Let the input surface define the composer; reserve teal for the typing line. */
-#app-mount [class*="channelTextArea_"] {
-  --chat-border: transparent;
-  border-color: transparent;
+/* A writing surface above a separate toolbar, like the OpenCode prompt. */
+#app-mount [class*="channelTextArea_"]:has(> [class*="scrollableContainer_"]) {
+  margin-inline: 10px;
+  margin-bottom: 8px;
+  border: 1px solid #282828;
+  border-radius: 12px;
+  background: var(--input-background);
+  box-shadow: 0 2px 4px #0003;
 }
 
 [class*="channelTextArea_"] [class*="scrollableContainer_"] {
-  background-color: var(--input-background);
-  box-shadow: none;
+  border-radius: inherit;
+  background: transparent;
+  caret-color: var(--pl-accent);
 }
 
-[class*="channelTextArea_"] [class*="scrollableContainer_"]:has([contenteditable="true"]:focus) {
-  box-shadow: inset 0 -1px var(--pl-accent);
-  caret-color: var(--pl-accent);
+[class*="channelTextArea_"] [class*="inner_"]:has(> [class*="textArea_"]) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: 0 8px 5px;
+}
+
+[class*="channelTextArea_"] [class*="inner_"] > [class*="textArea_"] {
+  grid-area: 1 / 1 / 2 / -1;
+  min-width: 0;
+  margin-inline: 6px;
+}
+
+[class*="channelTextArea_"] [class*="attachWrapper_"],
+[class*="channelTextArea_"] [class*="inner_"] > [class*="buttons_"] {
+  grid-row: 2;
+  height: 32px;
+  align-items: center;
+}
+
+#app-mount [class*="channelTextArea_"] [class*="attachWrapper_"] {
+  grid-column: 1;
+  height: 32px;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+[class*="channelTextArea_"] [class*="inner_"] > [class*="buttons_"] {
+  grid-column: 2;
+  justify-self: end;
+}
+
+[class*="channelTextArea_"] [class*="inner_"] > :is([class*="uploadInput_"], [class*="hiddenAppLauncherAnchor_"]) {
+  position: absolute;
 }
 
 [class*="menu_"][role="menu"], [role="dialog"] [class*="footer_"] {
