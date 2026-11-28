@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.5.3
+ * @version 1.5.4
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -333,6 +333,15 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   background-color: var(--pl-window);
   border-color: transparent !important;
   box-shadow: none !important;
+}
+
+/* Clip the banner and its overlaid header together at the server rail. */
+#app-mount [class*="sidebarList_"]:has([class*="hasBanner_"]) {
+  border-top-left-radius: 12px;
+}
+
+#app-mount [class*="hasBanner_"] [class*="header_"] {
+  border-top-color: transparent;
 }
 
 /* Dock the account controls under the channel list, clear of the server rail. */
