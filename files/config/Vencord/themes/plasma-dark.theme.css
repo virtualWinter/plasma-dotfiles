@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.9.6
+ * @version 1.9.7
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -452,7 +452,7 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   height: var(--home-control-size);
   align-items: center;
   padding-block: 0;
-  padding-inline: calc(var(--home-gutter) + 3px);
+  padding-inline: var(--home-gutter);
   border-top: 0;
 }
 
