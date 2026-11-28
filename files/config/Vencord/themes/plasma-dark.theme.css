@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.5.2
+ * @version 1.5.3
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -257,7 +257,7 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   background-color: var(--control-primary-background-hover) !important;
 }
 
-/* Let the input surface define the composer; reserve teal for the typing line. */
+/* Let the input surface define the composer, including while typing. */
 #app-mount [class*="form_"]:has([class*="channelBottomBarArea_"]) {
   padding-inline: 8px;
 }
@@ -280,11 +280,6 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 [class*="channelTextArea_"] [class*="scrollableContainer_"] {
   background-color: var(--input-background);
   box-shadow: none;
-}
-
-[class*="channelTextArea_"] [class*="scrollableContainer_"]:has([contenteditable="true"]:focus) {
-  box-shadow: inset 0 -1px var(--pl-accent);
-  caret-color: var(--pl-accent);
 }
 
 [class*="menu_"][role="menu"], [role="dialog"] [class*="footer_"] {
