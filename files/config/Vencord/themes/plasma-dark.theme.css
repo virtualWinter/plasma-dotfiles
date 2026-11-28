@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.8.1
+ * @version 1.9.0
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -359,11 +359,13 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 }
 
 #app-mount [class*="privateChannels_"] [class*="friendsButtonContainer_"] {
-  position: relative;
   height: 0;
   min-height: 0;
   overflow: visible;
-  z-index: 2;
+}
+
+#app-mount [class*="trailing_"] [aria-label="Inbox"] {
+  anchor-name: --home-inbox;
 }
 
 #app-mount [class*="privateChannels_"] [class*="sectionDivider_"] {
@@ -371,9 +373,12 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 }
 
 #app-mount [class*="privateChannels_"] li:has(a[href="/channels/@me"]) {
-  position: absolute;
-  top: 0;
-  inset-inline-end: calc(var(--home-gutter) + 10px + 2 * var(--home-control-size) + 8px);
+  position: fixed;
+  position-anchor: --home-inbox;
+  top: anchor(top);
+  right: calc(anchor(left) + 12px);
+  z-index: 10;
+  -webkit-app-region: no-drag;
   margin: 0;
   width: var(--home-control-size);
   max-width: none;
@@ -394,8 +399,18 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   grid-template-columns: 1fr;
 }
 
-#app-mount [class*="friendsButtonContainer_"] [class*="interactive_"]:not(:hover):not(:focus-within) {
+#app-mount [class*="friendsButtonContainer_"] [class*="interactive_"] {
   background: transparent;
+}
+
+#app-mount [class*="friendsButtonContainer_"] svg {
+  width: 18px;
+  height: 18px;
+  color: #969696;
+}
+
+#app-mount [class*="friendsButtonContainer_"] a:is(:hover, :focus-visible) svg {
+  color: var(--pl-ink);
 }
 
 #app-mount [class*="friendsButtonContainer_"] [class*="avatar_"] {
