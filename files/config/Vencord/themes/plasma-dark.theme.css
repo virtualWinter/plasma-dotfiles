@@ -1,7 +1,7 @@
 /**
  * @name Plasma Dark Teal
  * @author vWinter
- * @version 1.6.1
+ * @version 1.6.2
  * @description Flat #101010 surfaces, #dfdfdf text, a #0097a7 accent and 3 px corners, matching the Plasma desktop.
  */
 
@@ -338,11 +338,12 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 /* Keep the Home sidebar focused on conversations. */
 #app-mount [class*="privateChannels_"] {
   --home-gutter: 8px;
+  --home-control-size: 30px;
 }
 
 #app-mount [class*="privateChannels_"] [class*="searchBar_"] {
   anchor-name: --home-search-row;
-  padding-inline: var(--home-gutter) 106px;
+  padding-inline: var(--home-gutter) calc(var(--home-control-size) + 2 * var(--home-gutter));
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -354,7 +355,7 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   top: anchor(center);
   right: calc(anchor(right) + var(--home-gutter));
   transform: translateY(-50%);
-  width: 90px;
+  width: var(--home-control-size);
   z-index: 2;
 }
 
@@ -363,6 +364,7 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 }
 
 #app-mount [class*="privateChannels_"] [class*="searchBar_"] > button {
+  height: var(--home-control-size);
   justify-content: flex-start;
   text-align: start;
   padding-inline: 10px;
@@ -381,6 +383,32 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   margin: 0;
   width: 100%;
   max-width: none;
+  padding: 0;
+}
+
+#app-mount [class*="friendsButtonContainer_"] :is(li, [class*="interactive_"], a, [class*="layout_"]) {
+  box-sizing: border-box;
+  height: var(--home-control-size);
+  min-height: 0;
+  padding: 0;
+}
+
+#app-mount [class*="friendsButtonContainer_"] [class*="layout_"] {
+  display: grid;
+  place-items: center;
+}
+
+#app-mount [class*="friendsButtonContainer_"] [class*="avatar_"] {
+  margin: 0;
+}
+
+/* Visually hide the label while preserving the link's accessible name. */
+#app-mount [class*="friendsButtonContainer_"] [class*="layout_"] > :not([class*="avatar_"]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 #app-mount [class*="privateChannels_"] [class*="privateChannelsHeaderContainer_"] {
