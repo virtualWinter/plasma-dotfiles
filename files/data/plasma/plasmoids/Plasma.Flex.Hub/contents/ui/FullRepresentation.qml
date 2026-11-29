@@ -446,6 +446,19 @@ Item {
                     if (item && "devicesExpanded" in item) {
                         item.devicesExpanded = Qt.binding(() => root.expandedTile === rect)
                     }
+                    if (item && "peerOffset" in item) {
+                        item.peerOffset = Qt.binding(() => {
+                            for (let i = 0; i < gridModel.count; ++i) {
+                                const peer = gridModel.get(i)
+                                if (peer.y === model.y && peer.w === model.w && peer.h === model.h
+                                    && Math.abs(peer.x - model.x) === model.w
+                                    && (peer.source === "components/Bluetooth1x2.qml" || peer.source === "components/Network1x2.qml")) {
+                                    return (peer.x - model.x) * root.factorX
+                                }
+                            }
+                            return 0
+                        })
+                    }
 
                 }
                 Kirigami.Icon {
