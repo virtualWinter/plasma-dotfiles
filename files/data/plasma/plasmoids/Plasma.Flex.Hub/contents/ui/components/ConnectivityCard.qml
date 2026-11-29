@@ -56,17 +56,31 @@ Item {
                     }
                 }
                 ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 0
-                Label { text: tile.title; Layout.fillWidth: true }
-                Label {
-                    visible: tile.devicesExpanded
-                    text: tile.statusText
                     Layout.fillWidth: true
-                    font: Kirigami.Theme.smallFont
-                    opacity: 0.75
-                    wrapMode: Text.WrapAnywhere
-                }
+                    spacing: 0
+                    Label { text: tile.title; Layout.fillWidth: true }
+                    Item {
+                        id: subtitle
+                        Layout.fillWidth: true
+                        implicitHeight: caption.implicitHeight
+                        clip: true
+                        readonly property real overflow: Math.max(0, caption.implicitWidth - width)
+                        Label {
+                            id: caption
+                            text: tile.statusText
+                            font: Kirigami.Theme.smallFont
+                            opacity: 0.75
+                        }
+                        SequentialAnimation {
+                            running: tile.visible && subtitle.overflow > 0
+                            loops: Animation.Infinite
+                            onStopped: caption.x = 0
+                            PauseAnimation { duration: 1400 }
+                            NumberAnimation { target: caption; property: "x"; from: 0; to: -subtitle.overflow; duration: Math.max(500, subtitle.overflow * 40) }
+                            PauseAnimation { duration: 1200 }
+                            PropertyAction { target: caption; property: "x"; value: 0 }
+                        }
+                    }
                 }
             }
         }
