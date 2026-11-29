@@ -70,7 +70,9 @@ Item {
     property int defaultWidth: widthFactor*4 + spacing*5
     property int widthFactor: Kirigami.Units.gridUnit * 4 + Kirigami.Units.smallSpacing
     property int heightFactor: Kirigami.Units.gridUnit * 3
-    property int footer_height: spacing + (notificationShelf.visible ? spacing + notificationShelf.height : 0)
+    property bool hubOpen: false
+    readonly property int tailscaleInset: tailscale.visible ? spacing + tailscale.height : 0
+    property int footer_height: spacing + tailscaleInset + (notificationShelf.visible ? spacing + notificationShelf.height : 0)
     property var mainGridsFilled: []
     property int spacing: 2 * Kirigami.Units.smallSpacing
     property int factorX: spacing + widthFactor
@@ -267,6 +269,15 @@ Item {
     }
 
 
+    Components.TailscaleSection {
+        id: tailscale
+        visible: root.page === "" && !root.sideBarEnabled
+        monitor: root.hubOpen && visible
+        x: root.spacing
+        y: root.rows * root.factorY + root.detailsHeight + root.spacing
+        width: root.defaultWidth - 2 * root.spacing
+    }
+
     NM.Notifications {
         id: history
         showNotifications: true
@@ -282,7 +293,7 @@ Item {
         id: notificationShelf
         visible: root.page === "" && !root.sideBarEnabled && history.count > 0
         x: root.spacing
-        y: root.rows * root.factorY + root.detailsHeight + root.spacing
+        y: tailscale.y + root.tailscaleInset
         width: root.width - 2 * root.spacing
         height: shelfHeader.implicitHeight + spacing + feedHeight
         readonly property int feedHeight: history.count ? Math.min(150, Math.ceil(feed.contentHeight) || 54) : 0
