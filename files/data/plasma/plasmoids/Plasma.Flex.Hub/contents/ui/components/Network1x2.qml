@@ -8,13 +8,13 @@ ConnectivityCard {
     title: i18n("Network")
     statusText: network.activeConnection ? i18n("Connected") : i18n("Disconnected")
     iconName: network.icon
+    headerSwitch: Switch {
+        Accessible.name: i18n("Wi-Fi")
+        enabled: network.availableDevices.wirelessDeviceAvailable && network.enabledConnections.wirelessHwEnabled
+        checked: enabled && network.enabledConnections.wirelessEnabled
+        onClicked: network.handler.enableWireless(checked)
+    }
     details: Column {
-        Switch {
-            text: i18n("Wi-Fi")
-            enabled: network.availableDevices.wirelessDeviceAvailable && network.enabledConnections.wirelessHwEnabled
-            checked: enabled && network.enabledConnections.wirelessEnabled
-            onClicked: network.handler.enableWireless(checked)
-        }
         ListView {
             id: networks
             width: parent.width

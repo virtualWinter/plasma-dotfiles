@@ -10,16 +10,16 @@ ConnectivityCard {
     title: i18n("Bluetooth")
     statusText: Funcs.getBtDevice()
     iconName: btManager.bluetoothOperational ? "network-bluetooth-symbolic" : "network-bluetooth-inactive-symbolic"
-    details: Column {
-        Switch {
-            text: i18n("Bluetooth")
-            enabled: btManager.adapters.length > 0 || btManager.bluetoothBlocked
-            checked: btManager.bluetoothOperational
-            onClicked: {
-                btManager.bluetoothBlocked = !checked
-                for (const adapter of btManager.adapters) adapter.powered = checked
-            }
+    headerSwitch: Switch {
+        Accessible.name: i18n("Bluetooth")
+        enabled: btManager.adapters.length > 0 || btManager.bluetoothBlocked
+        checked: btManager.bluetoothOperational
+        onClicked: {
+            btManager.bluetoothBlocked = !checked
+            for (const adapter of btManager.adapters) adapter.powered = checked
         }
+    }
+    details: Column {
         ListView {
             width: parent.width
             height: Math.min(contentHeight, 144)

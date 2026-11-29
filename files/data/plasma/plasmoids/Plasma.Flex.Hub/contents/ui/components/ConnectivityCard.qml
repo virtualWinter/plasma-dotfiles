@@ -10,6 +10,7 @@ Item {
     required property string statusText
     required property string iconName
     required property Component details
+    required property Component headerSwitch
     property bool mouseAreaActive: false
     property bool devicesExpanded: false
     readonly property int horizontalInset: 12
@@ -41,6 +42,11 @@ Item {
                     opacity: 0.75
                     elide: Text.ElideRight
                 }
+            }
+            Loader {
+                active: tile.devicesExpanded
+                visible: active
+                sourceComponent: tile.headerSwitch
             }
             Kirigami.Icon {
                 implicitWidth: 14
