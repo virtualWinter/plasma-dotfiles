@@ -410,6 +410,13 @@ Item {
             delegate: Loader {
                 id: rect
                 readonly property int gridRow: model.y
+                readonly property bool spansRow: root.expandedTile === rect && item && "details" in item
+                width: spansRow ? leftPanel.width - 2 * root.spacing
+                                : root.widthFactor * model.w + root.spacing * (model.w - 1)
+                x: spansRow ? root.spacing : model.x * root.factorX + root.spacing
+                z: spansRow ? 1 : 0
+                visible: !root.expandedTile || !root.expandedTile.spansRow
+                         || root.expandedTile === rect || root.expandedTile.gridRow !== gridRow
                 height: root.heightFactor * model.h + root.spacing * (model.h - 1)
                         + (root.expandedTile === rect ? root.detailsHeight : 0)
                 y: gridRow * root.factorY + root.spacing
@@ -441,14 +448,8 @@ Item {
                         item.subTitle = Plasmoid.configuration.customControlSubTitle[ind]
                         item.idSensor = Plasmoid.configuration.customControlIdSensor[ind]
                     }
-                    width = widthFactor * model.w + spacing * (model.w - 1);
-                    x = model.x * widthFactor + model.x*spacing + spacing;
                     if (item && "devicesExpanded" in item) {
                         item.devicesExpanded = Qt.binding(() => root.expandedTile === rect)
-                    }
-                    if (item && "drawerWidth" in item) {
-                        item.drawerWidth = Qt.binding(() => leftPanel.width - 2 * root.spacing)
-                        item.drawerX = Qt.binding(() => root.spacing - rect.x)
                     }
 
                 }

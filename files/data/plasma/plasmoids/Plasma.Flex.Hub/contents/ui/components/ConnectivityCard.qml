@@ -12,22 +12,10 @@ Item {
     required property Component details
     property bool mouseAreaActive: false
     property bool devicesExpanded: false
-    property real drawerWidth: width
-    property real drawerX: 0
     readonly property int devicePanelHeight: panel.active ? panel.height + 16 : 0
     signal toggleDevices()
 
-    Lib.Card {
-        width: tile.width
-        height: tile.height - tile.devicePanelHeight
-    }
-    Lib.Card {
-        visible: tile.devicesExpanded
-        x: tile.drawerX
-        y: tile.height - tile.devicePanelHeight
-        width: tile.drawerWidth
-        height: tile.devicePanelHeight
-    }
+    Lib.Card { anchors.fill: parent }
     ToolButton {
         anchors.top: parent.top
         width: parent.width
@@ -60,10 +48,10 @@ Item {
     }
     Loader {
         id: panel
-        x: tile.drawerX + 12
+        x: 12
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 8
-        width: tile.drawerWidth - 24
+        width: tile.width - 24
         active: tile.devicesExpanded
         sourceComponent: tile.details
     }
