@@ -27,10 +27,12 @@ Item {
         enabled: tile.mouseAreaActive
         Accessible.name: tile.title + ", " + tile.statusText
         Accessible.expanded: tile.devicesExpanded
+        ToolTip.text: tile.statusText
+        ToolTip.visible: hovered && !tile.devicesExpanded
         onClicked: tile.toggleDevices()
         contentItem: RowLayout {
             spacing: Kirigami.Units.smallSpacing
-            Kirigami.Icon { source: tile.iconName; implicitWidth: 18; implicitHeight: 18 }
+            Kirigami.Icon { visible: tile.devicesExpanded; source: tile.iconName; implicitWidth: 18; implicitHeight: 18 }
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 0
@@ -44,8 +46,6 @@ Item {
                 }
             }
             Loader {
-                active: tile.devicesExpanded
-                visible: active
                 sourceComponent: tile.headerSwitch
             }
             Kirigami.Icon {

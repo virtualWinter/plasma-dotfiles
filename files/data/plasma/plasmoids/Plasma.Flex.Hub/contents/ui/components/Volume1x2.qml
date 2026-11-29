@@ -52,6 +52,18 @@ Item {
                 spacing: Kirigami.Units.smallSpacing
                 enabled: mouseAreaActive
 
+                ToolButton {
+                    Layout.preferredWidth: slider.implicitHeight
+                    Layout.preferredHeight: slider.implicitHeight
+                    padding: 2
+                    enabled: vol.sinkAvailable
+                    icon.name: vol.sink?.muted ? "audio-volume-muted" : "audio-volume-high"
+                    text: vol.sink?.muted ? i18n("Unmute output") : i18n("Mute output")
+                    display: AbstractButton.IconOnly
+                    ToolTip.text: text
+                    ToolTip.visible: hovered
+                    onClicked: vol.sink.muted = !vol.sink.muted
+                }
                 ThemeSlider {
                     id: slider
                     Layout.fillWidth: true

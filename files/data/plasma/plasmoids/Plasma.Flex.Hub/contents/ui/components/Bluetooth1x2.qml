@@ -3,12 +3,13 @@ import QtQuick.Controls
 import org.kde.bluezqt as BluezQt
 import org.kde.plasma.private.bluetooth as PlasmaBt
 import org.kde.kcmutils
-import "../js/funcs.js" as Funcs
 
 ConnectivityCard {
     readonly property QtObject btManager: BluezQt.Manager
     title: i18n("Bluetooth")
-    statusText: Funcs.getBtDevice()
+    statusText: btManager.bluetoothOperational
+                ? (btManager.connectedDevices[0]?.name || i18n("On · No devices"))
+                : btManager.bluetoothBlocked || btManager.adapters.length ? i18n("Off") : i18n("Unavailable")
     iconName: btManager.bluetoothOperational ? "network-bluetooth-symbolic" : "network-bluetooth-inactive-symbolic"
     headerSwitch: Switch {
         Accessible.name: i18n("Bluetooth")
@@ -29,15 +30,14 @@ ConnectivityCard {
                 sourceModel: btManager.bluetoothOperational ? PlasmaBt.SharedDevicesStateProxyModel : null
             }
             ScrollBar.vertical: ScrollBar {}
-            delegate: ItemDelegate {
+            delegate: DeviceChoice {
                 required property var model
                 width: ListView.view.width
                 text: model.DeviceFullName
                 icon.name: model.Icon
-                highlighted: model.Connected
+                selectedDevice: model.Connected
+                selectionText: i18n("Connected")
                 enabled: !model.Connecting
-                ToolTip.visible: hovered
-                ToolTip.text: text
                 onClicked: {
                     const call = model.Connected ? model.Device.disconnectFromDevice() : model.Device.connectToDevice()
                     PlasmaBt.SharedDevicesStateProxyModel.registerPendingCallForDeviceUbi(call, model.Ubi)

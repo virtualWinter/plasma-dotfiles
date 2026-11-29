@@ -56,12 +56,13 @@ ScrollView {
                 sourceModel: group.deviceModel
                 filterOutInactiveDevices: true
             }
-            RadioButton {
+            DeviceChoice {
                 required property var model
                 readonly property var device: model.PulseObject
                 Layout.fillWidth: true
                 text: device.description || device.name
-                checked: device.default
+                selectedDevice: device.default
+                selectionText: i18n("Default")
                 onClicked: device.default = true
             }
         }
