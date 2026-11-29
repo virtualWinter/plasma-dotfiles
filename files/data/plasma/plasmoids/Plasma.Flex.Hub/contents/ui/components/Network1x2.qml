@@ -10,12 +10,9 @@ ConnectivityCard {
     statusText: wireless.wifiSSID || (network.activeConnection ? i18n("Connected") :
                 network.enabledConnections.wirelessEnabled ? i18n("Not connected") : i18n("Wi-Fi off"))
     iconName: network.icon
-    headerSwitch: Switch {
-        Accessible.name: i18n("Wi-Fi")
-        enabled: network.availableDevices.wirelessDeviceAvailable && network.enabledConnections.wirelessHwEnabled
-        checked: enabled && network.enabledConnections.wirelessEnabled
-        onClicked: network.handler.enableWireless(checked)
-    }
+    radioAvailable: network.availableDevices.wirelessDeviceAvailable && network.enabledConnections.wirelessHwEnabled
+    radioOn: radioAvailable && network.enabledConnections.wirelessEnabled
+    onSetRadio: enable => network.handler.enableWireless(enable)
     details: Column {
         ListView {
             id: networks

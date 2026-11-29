@@ -11,14 +11,11 @@ ConnectivityCard {
                 ? (btManager.connectedDevices[0]?.name || i18n("On · No devices"))
                 : btManager.bluetoothBlocked || btManager.adapters.length ? i18n("Off") : i18n("Unavailable")
     iconName: btManager.bluetoothOperational ? "network-bluetooth-symbolic" : "network-bluetooth-inactive-symbolic"
-    headerSwitch: Switch {
-        Accessible.name: i18n("Bluetooth")
-        enabled: btManager.adapters.length > 0 || btManager.bluetoothBlocked
-        checked: btManager.bluetoothOperational
-        onClicked: {
-            btManager.bluetoothBlocked = !checked
-            for (const adapter of btManager.adapters) adapter.powered = checked
-        }
+    radioAvailable: btManager.adapters.length > 0 || btManager.bluetoothBlocked
+    radioOn: btManager.bluetoothOperational
+    onSetRadio: enable => {
+        btManager.bluetoothBlocked = !enable
+        for (const adapter of btManager.adapters) adapter.powered = enable
     }
     details: Column {
         ListView {
