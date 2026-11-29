@@ -33,27 +33,19 @@ Item {
             Column {
                 anchors.centerIn: parent
                 spacing: 2
-                Row {
+                Kirigami.Icon {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    spacing: 4
+                    width: 24
+                    height: width
+                    source: Qt.resolvedUrl("../../images/keyboard-backlight.svg")
+                    isMask: true
+                    color: Kirigami.Theme.textColor
                     Kirigami.Icon {
-                        width: 24
-                        height: width
-                        source: Qt.resolvedUrl("../../images/keyboard-backlight.svg")
+                        anchors.fill: parent
+                        source: Qt.resolvedUrl("../../images/keyboard-backlight-rays.svg")
                         isMask: true
-                        color: Kirigami.Theme.textColor
-                        Kirigami.Icon {
-                            anchors.fill: parent
-                            source: Qt.resolvedUrl("../../images/keyboard-backlight-rays.svg")
-                            isMask: true
-                            color: Kirigami.Theme.highlightColor
-                            opacity: light.brightnessMax > 0 ? light.brightness / light.brightnessMax : 0
-                        }
-                    }
-                    Label {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: light.isBrightnessAvailable ? tile.level : "—"
-                        font: Kirigami.Theme.smallFont
+                        color: Kirigami.Theme.highlightColor
+                        opacity: light.brightnessMax > 0 ? light.brightness / light.brightnessMax : 0
                     }
                 }
                 Label {
