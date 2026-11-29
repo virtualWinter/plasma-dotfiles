@@ -86,13 +86,22 @@ Item {
             }
         }
         ToolButton {
+            Layout.minimumWidth: 24
             Layout.preferredWidth: 24
             Layout.fillHeight: true
             padding: 2
             background: Rectangle { color: Kirigami.Theme.textColor; opacity: parent.visualFocus ? 0.12 : 0 }
             text: i18n("%1 details", tile.title)
-            display: AbstractButton.IconOnly
-            icon.name: tile.devicesExpanded ? "arrow-up" : "arrow-down"
+            contentItem: Item {
+                Kirigami.Icon {
+                    anchors.centerIn: parent
+                    width: 16
+                    height: 16
+                    source: tile.devicesExpanded ? "arrow-up" : "arrow-down"
+                    isMask: true
+                    color: Kirigami.Theme.textColor
+                }
+            }
             Accessible.expanded: tile.devicesExpanded
             onClicked: tile.toggleDevices()
         }
