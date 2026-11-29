@@ -96,17 +96,19 @@ zen-workspace {
 }
 
 /*
- * In-window window controls: the same macOS-style traffic lights used by the
- * "Utterly-Round-Dark-Solid" KWin decoration (close #ff2a2a, minimize #f67400,
- * maximize #27ae60, 15 px circles, glyph shown on hover).
+ * In-window window controls: a pixel-for-pixel match of the
+ * "Utterly-Round-Dark-Solid" KWin decoration — close #f44336, minimize #ff9800,
+ * maximize #4caf50, 15 px circles with 8 px gaps, the decoration's own #2e2e2e
+ * glyph revealed on hover, and #2e2e2e dots when the window is unfocused.
  */
 .titlebar-buttonbox {
   gap: 8px !important;
-  padding-inline: 12px !important;
+  padding-inline: 10px !important;
   align-items: center !important;
 }
 
 .titlebar-button {
+  position: relative !important;
   width: 15px !important;
   height: 15px !important;
   min-width: 15px !important;
@@ -114,58 +116,62 @@ zen-workspace {
   padding: 0 !important;
   margin: 0 !important;
   border-radius: 50% !important;
-  background-color: #3a3a3a !important;
-  transition: filter 90ms ease !important;
+  background-color: #2e2e2e !important;
 }
 
 .titlebar-button.titlebar-close {
-  background-color: #ff2a2a !important;
+  background-color: #f44336 !important;
 }
 
 .titlebar-button.titlebar-min {
-  background-color: #f67400 !important;
+  background-color: #ff9800 !important;
 }
 
 .titlebar-button.titlebar-max,
 .titlebar-button.titlebar-restore {
-  background-color: #27ae60 !important;
+  background-color: #4caf50 !important;
 }
 
-/* Glyph stays hidden until hover, like the decoration. */
+/* Drop Firefox's own glyph; the decoration glyph is painted below. */
 .titlebar-button > .toolbarbutton-icon {
-  width: 15px !important;
-  height: 15px !important;
-  background-size: 9px 9px !important;
-  background-color: transparent !important;
+  display: none !important;
+}
+
+.titlebar-button::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
   background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
   border-radius: 50% !important;
-  -moz-context-properties: stroke !important;
-  stroke: #f5f5ef !important;
   opacity: 0 !important;
-  transition: opacity 90ms ease !important;
+  pointer-events: none !important;
 }
 
-.titlebar-button:hover > .toolbarbutton-icon,
-.titlebar-button:focus-visible > .toolbarbutton-icon {
+.titlebar-button.titlebar-close::after {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNSAxNSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNy41IDcuNSkgc2NhbGUoLjc1KSB0cmFuc2xhdGUoLTM2IC0xNSkiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTEwOTIuNjUzKSI+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMC4wMjE5MzI5MiwwLDAsLTAuMDIxOTMyOTMsMjUuNDk0NDU1LDExMTcuMzcyNykiPjxwYXRoIGQ9Im0gMjYyLjAzOTY4LDI4MC4zNTg4NyAzNzkuNzQxOSwzNzkuNzQyOTYgYyAxNC42OTYzNCwxNC42OTUyNyAzOC43Mzk3MiwxNC42OTUyNyA1My40NDM2LDAgbCAwLjcwMjY5LC0wLjcxMDIzIGMgMTQuNjk5NTgsLTE0LjY5NTI3IDE0LjY5OTU4LC0zOC43Mzk3MyAwLjAwNCwtNTMuNDM5MzEgTCAzMTYuMTg5MjIsMjI2LjIxMzY0IGMgLTE0LjY5OTU4LC0xNC42OTk1OCAtMzguNzQ0MDQsLTE0LjY5OTU4IC01My40MzkzMSwwIGwgLTAuNzEwMjMsMC43MDE2MSBjIC0xNC42OTYzNCwxNC42OTk1OCAtMTQuNjk2MzQsMzguNzQ4MzUgMCw1My40NDM2MiIgZmlsbD0iIzJlMmUyZSIvPjxwYXRoIGQ9Ik0gMzE2LjE5MjUxLDY2MC4wOTg2IDY5NS45MzE1OCwyODAuMzU1MjIgYyAxNC42OTUyOSwtMTQuNjk1MjggMTQuNjk1MjksLTM4Ljc0NDA4IDAsLTUzLjQzOTM2IGwgLTAuNzA3LC0wLjcwNTkyIGMgLTE0LjY5OTU4LC0xNC42OTk2IC0zOC43NDMsLTE0LjY5OTYgLTUzLjQzOTM1LDAgTCAyNjIuMDQyOTIsNjA1Ljk0OSBjIC0xNC43MDA2NiwxNC42OTk2IC0xNC43MDA2NiwzOC43NDQwOCAwLDUzLjQ0MzY3IGwgMC43MDU5MywwLjcwNTkzIGMgMTQuNjk5NTksMTQuNjk5NTggMzguNzQ0MDcsMTQuNjk5NTggNTMuNDQzNjYsMCIgZmlsbD0iIzJlMmUyZSIvPjwvZz48L2c+PC9nPjwvc3ZnPg==") !important;
+}
+
+.titlebar-button.titlebar-min::after {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNSAxNSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNy41IDcuNSkgc2NhbGUoLjc1KSB0cmFuc2xhdGUoLTM4IC0xNikiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTEwOTIuNjUzKSI+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMC4wMjIxMTgyNSwwLDAsLTAuMDIyMTE4MzUsMjcuNjEyMDgyLDExMTguNTA5MikiPjxwYXRoIGQ9Ik0gMjEzLjE3Mjg1LDQ0NS42MDc0NiBIIDcyNi4xMzY4MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmUyZTJlIiBzdHJva2Utd2lkdGg9IjEyMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvZz48L2c+PC9zdmc+") !important;
+}
+
+.titlebar-button.titlebar-max::after,
+.titlebar-button.titlebar-restore::after {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNSAxNSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNy41IDcuNSkgc2NhbGUoLjc1KSB0cmFuc2xhdGUoLTM2IC0xNSkiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTEwOTIuNjUzKSI+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMC4wMjIxMTgyNSwwLDAsLTAuMDIyMTE4MjYsMjQuNzE4NDY1LDExMTcuMTk3MykiPjxwYXRoIGQ9Im0gMzE3LjM2MzUxLDY1MC4wMDExNyBoIDI2Ny4xOTkgYyAzNS41NzksMCA2NC42OTIsLTI5LjExMyA2NC42OTIsLTY0LjY5NSB2IC0yNjcuMTk2IHogbSAyMzIuMzI0LC00MzYuMjExIGggLTI2OC4yNTMgYyAtMzUuNTgzLDAgLTY0LjY5MiwyOS4xMDkgLTY0LjY5Miw2NC42OTEgdiAyNjguMjU0IGwgMzMyLjk0NSwtMzMyLjk0NSIgZmlsbD0iIzJlMmUyZSIvPjwvZz48L2c+PC9nPjwvc3ZnPg==") !important;
+}
+
+.titlebar-button:is(:hover, :active)::after,
+.titlebar-button:focus-visible::after {
   opacity: 1 !important;
-  background-color: transparent !important;
-  outline: none !important;
-}
-
-.titlebar-button:hover {
-  filter: brightness(1.12) !important;
-}
-
-.titlebar-button:hover:active {
-  filter: brightness(0.9) !important;
 }
 
 /* Unfocused window: muted dots instead of bright colors. */
 :root:-moz-window-inactive .titlebar-button {
-  background-color: #8e8e8e !important;
-  filter: none !important;
+  background-color: #2e2e2e !important;
 }
 
-:root:-moz-window-inactive .titlebar-button > .toolbarbutton-icon {
+:root:-moz-window-inactive .titlebar-button::after {
   opacity: 0 !important;
 }

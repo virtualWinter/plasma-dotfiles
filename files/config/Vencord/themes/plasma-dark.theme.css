@@ -174,12 +174,15 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   .platform-linux #app-mount { clip-path: none; }
 }
 
-/* Put the real window buttons beside navigation in Discord's existing bar. */
+/* Put the real window buttons beside navigation in Discord's existing bar,
+   matched to the "Utterly-Round-Dark-Solid" decoration: 15 px traffic lights
+   with 8 px gaps and the decoration's own #2e2e2e glyph revealed on hover. */
 .platform-linux [class*="bar_"]:has(> [class*="trailing_"] [class*="winButtons_"]) {
   position: relative;
-  --pl-bar-inset: 6px;
-  --pl-window-button-width: 23px;
-  padding-inline: calc(2 * var(--pl-bar-inset) + 3 * var(--pl-window-button-width)) var(--pl-bar-inset);
+  --pl-bar-inset: 8px;
+  --pl-window-button-size: 15px;
+  --pl-window-button-gap: 8px;
+  padding-inline: calc(2 * var(--pl-bar-inset) + 3 * var(--pl-window-button-size) + 2 * var(--pl-window-button-gap)) var(--pl-bar-inset);
   background: var(--pl-window);
   -webkit-app-region: drag;
 }
@@ -192,30 +195,46 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   top: 50%;
   transform: translateY(-50%);
   display: flex;
-  gap: 0;
+  align-items: center;
+  gap: var(--pl-window-button-gap);
   -webkit-app-region: no-drag;
 }
 .platform-linux [class*="winButtons_"]::before { display: none; }
 .platform-linux [class*="winButtons_"] [class*="winButton_"] {
-  display: grid;
-  place-items: center;
-  width: var(--pl-window-button-width, 23px);
-  height: 24px;
-  background: transparent;
-}
-.platform-linux [class*="winButton_"] > svg { display: none; }
-.platform-linux [class*="winButton_"]::after {
-  content: "";
-  width: 14px;
-  height: 14px;
+  position: relative;
+  display: block;
+  width: var(--pl-window-button-size);
+  height: var(--pl-window-button-size);
+  padding: 0;
+  border: 0;
   border-radius: 50%;
   background: #4caf50;
 }
-.platform-linux [class*="winButtonMinMax_"]:first-child::after { background: #ff9800; }
-.platform-linux [class*="winButtonClose_"] { order: -1; }
-.platform-linux [class*="winButtonClose_"]::after { background: #f44336; }
-.platform-linux [class*="winButton_"]:hover::after { filter: brightness(1.2); }
-.platform-linux [class*="winButton_"]:active::after { transform: scale(.88); }
+.platform-linux [class*="winButton_"] > svg { display: none; }
+.platform-linux [class*="winButtons_"] [class*="winButtonClose_"] { order: -1; background: #f44336; }
+.platform-linux [class*="winButtons_"] [class*="winButtonMinMax_"]:first-child { background: #ff9800; }
+.platform-linux [class*="winButton_"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.platform-linux [class*="winButtonClose_"]::after {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNSAxNSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNy41IDcuNSkgc2NhbGUoLjc1KSB0cmFuc2xhdGUoLTM2IC0xNSkiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTEwOTIuNjUzKSI+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMC4wMjE5MzI5MiwwLDAsLTAuMDIxOTMyOTMsMjUuNDk0NDU1LDExMTcuMzcyNykiPjxwYXRoIGQ9Im0gMjYyLjAzOTY4LDI4MC4zNTg4NyAzNzkuNzQxOSwzNzkuNzQyOTYgYyAxNC42OTYzNCwxNC42OTUyNyAzOC43Mzk3MiwxNC42OTUyNyA1My40NDM2LDAgbCAwLjcwMjY5LC0wLjcxMDIzIGMgMTQuNjk5NTgsLTE0LjY5NTI3IDE0LjY5OTU4LC0zOC43Mzk3MyAwLjAwNCwtNTMuNDM5MzEgTCAzMTYuMTg5MjIsMjI2LjIxMzY0IGMgLTE0LjY5OTU4LC0xNC42OTk1OCAtMzguNzQ0MDQsLTE0LjY5OTU4IC01My40MzkzMSwwIGwgLTAuNzEwMjMsMC43MDE2MSBjIC0xNC42OTYzNCwxNC42OTk1OCAtMTQuNjk2MzQsMzguNzQ4MzUgMCw1My40NDM2MiIgZmlsbD0iIzJlMmUyZSIvPjxwYXRoIGQ9Ik0gMzE2LjE5MjUxLDY2MC4wOTg2IDY5NS45MzE1OCwyODAuMzU1MjIgYyAxNC42OTUyOSwtMTQuNjk1MjggMTQuNjk1MjksLTM4Ljc0NDA4IDAsLTUzLjQzOTM2IGwgLTAuNzA3LC0wLjcwNTkyIGMgLTE0LjY5OTU4LC0xNC42OTk2IC0zOC43NDMsLTE0LjY5OTYgLTUzLjQzOTM1LDAgTCAyNjIuMDQyOTIsNjA1Ljk0OSBjIC0xNC43MDA2NiwxNC42OTk2IC0xNC43MDA2NiwzOC43NDQwOCAwLDUzLjQ0MzY3IGwgMC43MDU5MywwLjcwNTkzIGMgMTQuNjk5NTksMTQuNjk5NTggMzguNzQ0MDcsMTQuNjk5NTggNTMuNDQzNjYsMCIgZmlsbD0iIzJlMmUyZSIvPjwvZz48L2c+PC9nPjwvc3ZnPg==");
+}
+.platform-linux [class*="winButtonMinMax_"]:first-child::after {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNSAxNSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNy41IDcuNSkgc2NhbGUoLjc1KSB0cmFuc2xhdGUoLTM4IC0xNikiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTEwOTIuNjUzKSI+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMC4wMjIxMTgyNSwwLDAsLTAuMDIyMTE4MzUsMjcuNjEyMDgyLDExMTguNTA5MikiPjxwYXRoIGQ9Ik0gMjEzLjE3Mjg1LDQ0NS42MDc0NiBIIDcyNi4xMzY4MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmUyZTJlIiBzdHJva2Utd2lkdGg9IjEyMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvZz48L2c+PC9zdmc+");
+}
+.platform-linux [class*="winButtonMinMax_"]:not(:first-child)::after {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNSAxNSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNy41IDcuNSkgc2NhbGUoLjc1KSB0cmFuc2xhdGUoLTM2IC0xNSkiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTEwOTIuNjUzKSI+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMC4wMjIxMTgyNSwwLDAsLTAuMDIyMTE4MjYsMjQuNzE4NDY1LDExMTcuMTk3MykiPjxwYXRoIGQ9Im0gMzE3LjM2MzUxLDY1MC4wMDExNyBoIDI2Ny4xOTkgYyAzNS41NzksMCA2NC42OTIsLTI5LjExMyA2NC42OTIsLTY0LjY5NSB2IC0yNjcuMTk2IHogbSAyMzIuMzI0LC00MzYuMjExIGggLTI2OC4yNTMgYyAtMzUuNTgzLDAgLTY0LjY5MiwyOS4xMDkgLTY0LjY5Miw2NC42OTEgdiAyNjguMjU0IGwgMzMyLjk0NSwtMzMyLjk0NSIgZmlsbD0iIzJlMmUyZSIvPjwvZz48L2c+PC9nPjwvc3ZnPg==");
+}
+.platform-linux [class*="winButton_"]:hover::after,
+.platform-linux [class*="winButton_"]:active::after { opacity: 1; }
 .platform-linux [class*="bar_"] :is(button, a, [role="button"]) { -webkit-app-region: no-drag; }
 
 /* The history arrows duplicate the window buttons on this layout. */
