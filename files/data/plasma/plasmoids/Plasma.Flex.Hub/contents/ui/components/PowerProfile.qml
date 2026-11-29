@@ -12,6 +12,7 @@ Item {
 
     readonly property string active: powerProfiles.activeProfile
     readonly property bool supported: powerProfiles.isPowerProfileDaemonInstalled
+    readonly property var profileOrder: ["power-saver", "balanced", "performance"]
     readonly property string profileLabel: active === "performance" ? i18n("Performance")
         : active === "power-saver" ? i18n("Power Saver")
         : active === "balanced" ? i18n("Balanced")
@@ -36,12 +37,14 @@ Item {
             title: root.profileLabel
             checked: root.supported && root.active === "performance"
             itemIcon: root.profileIcon(root.active)
-            Accessible.name: i18n("Performance mode, current profile: %1", root.profileLabel)
+            Accessible.name: i18n("Power profile, currently %1. Activate to switch to the next profile.", root.profileLabel)
             onIconClicked: function() {
                 if (!root.supported) {
                     return
                 }
-                powerProfiles.setProfile(root.active === "performance" ? "balanced" : "performance")
+                var order = root.profileOrder
+                var index = order.indexOf(root.active)
+                powerProfiles.setProfile(order[(index + 1) % order.length])
             }
         }
     }
