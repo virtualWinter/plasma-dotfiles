@@ -35,7 +35,7 @@ Item {
             width: parent.width
             height: parent.height
             title: root.profileLabel
-            checked: root.supported && root.active === "performance"
+            checked: false
             itemIcon: root.profileIcon(root.active)
             Accessible.name: i18n("Power profile, currently %1. Activate to switch to the next profile.", root.profileLabel)
             onIconClicked: function() {
