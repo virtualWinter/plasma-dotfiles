@@ -16,32 +16,84 @@ body:has(.monaco-workbench:not(.fullscreen):not(.maximized)) {
 .monaco-workbench .part.titlebar .titlebar-left > .window-appicon {
   display: none;
 }
-.monaco-workbench .titlebar-container:has(.window-controls-container .window-icon) {
+/* Window controls: a pixel-for-pixel match of the "Utterly-Round-Dark-Solid"
+   KWin decoration — 15 px circles with 8 px gaps, the decoration's own #2e2e2e
+   glyph revealed on hover, and #2e2e2e dots when the window is unfocused. */
+.monaco-workbench .part.titlebar .titlebar-container:has(.window-controls-container .window-icon) {
   position: relative;
   box-sizing: border-box;
   padding-inline: 81px 6px;
 }
 .monaco-workbench .part.titlebar .titlebar-container .window-controls-container:has(.window-icon) {
   position: absolute;
-  inset: 0 auto 0 6px;
-  width: 69px !important;
+  inset: 0 auto 0 10px;
+  width: 61px !important;
   display: flex;
   align-items: center;
+  gap: 8px;
   -webkit-app-region: no-drag;
 }
 .monaco-workbench .part.titlebar .window-controls-container > .window-icon {
-  width: 23px;
-  background: transparent !important;
-}
-.monaco-workbench .part.titlebar .window-controls-container > .window-icon::before {
-  content: "";
-  width: 14px;
-  height: 14px;
+  position: relative;
+  display: block;
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
   border-radius: 50%;
-  background: #4caf50;
+  background: #4caf50 !important;
+  font-size: 0 !important;
+  color: transparent !important;
 }
-.monaco-workbench .part.titlebar .window-icon.window-close { order: -2; }
-.monaco-workbench .part.titlebar .window-icon.window-minimize { order: -1; }
-.monaco-workbench .part.titlebar .window-icon.window-close::before { background: #f44336; }
-.monaco-workbench .part.titlebar .window-icon.window-minimize::before { background: #ff9800; }
-.monaco-workbench .part.titlebar .window-icon:hover::before { filter: brightness(1.2); }
+/* Hide the native codicon; the decoration glyph is painted on ::after. */
+.monaco-workbench .part.titlebar .window-controls-container > .window-icon::before {
+  content: none !important;
+  display: none !important;
+}
+.monaco-workbench .part.titlebar .window-controls-container > .window-icon.window-close {
+  order: -3;
+  background: #f44336 !important;
+}
+.monaco-workbench .part.titlebar .window-controls-container > .window-icon.window-minimize {
+  order: -2;
+  background: #ff9800 !important;
+}
+.monaco-workbench .part.titlebar .window-controls-container > .window-icon.window-max-restore {
+  order: -1;
+  background: #4caf50 !important;
+}
+.monaco-workbench .part.titlebar .window-controls-container > .window-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.monaco-workbench .part.titlebar .window-controls-container > .window-icon.window-close::after {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNSAxNSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNy41IDcuNSkgc2NhbGUoMC43NSkgdHJhbnNsYXRlKC0zNS45NzUzIC0xNC45OTA5KSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwtMTA5Mi42NTMpIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjAyMTkzMjkyLDAsMCwtMC4wMjE5MzI5MywyNS40OTQ0NTUsMTExNy4zNzI3KSI+PHBhdGggZD0ibSAyNjIuMDM5NjgsMjgwLjM1ODg3IDM3OS43NDE5LDM3OS43NDI5NiBjIDE0LjY5NjM0LDE0LjY5NTI3IDM4LjczOTcyLDE0LjY5NTI3IDUzLjQ0MzYsMCBsIDAuNzAyNjksLTAuNzEwMjMgYyAxNC42OTk1OCwtMTQuNjk1MjcgMTQuNjk5NTgsLTM4LjczOTczIDAuMDA0LC01My40MzkzMSBMIDMxNi4xODkyMiwyMjYuMjEzNjQgYyAtMTQuNjk5NTgsLTE0LjY5OTU4IC0zOC43NDQwNCwtMTQuNjk5NTggLTUzLjQzOTMxLDAgbCAtMC43MTAyMywwLjcwMTYxIGMgLTE0LjY5NjM0LDE0LjY5OTU4IC0xNC42OTYzNCwzOC43NDgzNSAwLDUzLjQ0MzYyIiBmaWxsPSIjMmUyZTJlIi8+PHBhdGggZD0iTSAzMTYuMTkyNTEsNjYwLjA5ODYgNjk1LjkzMTU4LDI4MC4zNTUyMiBjIDE0LjY5NTI5LC0xNC42OTUyOCAxNC42OTUyOSwtMzguNzQ0MDggMCwtNTMuNDM5MzYgbCAtMC43MDcsLTAuNzA1OTIgYyAtMTQuNjk5NTgsLTE0LjY5OTYgLTM4Ljc0MywtMTQuNjk5NiAtNTMuNDM5MzUsMCBMIDI2Mi4wNDI5Miw2MDUuOTQ5IGMgLTE0LjcwMDY2LDE0LjY5OTYgLTE0LjcwMDY2LDM4Ljc0NDA4IDAsNTMuNDQzNjcgbCAwLjcwNTkzLDAuNzA1OTMgYyAxNC42OTk1OSwxNC42OTk1OCAzOC43NDQwNywxNC42OTk1OCA1My40NDM2NiwwIiBmaWxsPSIjMmUyZTJlIi8+PC9nPjwvZz48L2c+PC9zdmc+");
+}
+.monaco-workbench .part.titlebar .window-controls-container > .window-icon.window-minimize::after {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNSAxNSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNy41IDcuNSkgc2NhbGUoMC43NSkgdHJhbnNsYXRlKC0zOC4wMzkzIC0xNS45OTc3KSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwtMTA5Mi42NTMpIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjAyMjExODI1LDAsMCwtMC4wMjIxMTgzNSwyNy42MTIwODIsMTExOC41MDkyKSI+PHBhdGggZD0iTSAyMTMuMTcyODUsNDQ1LjYwNzQ2IEggNzI2LjEzNjgxIiBmaWxsPSJub25lIiBzdHJva2U9IiMyZTJlMmUiIHN0cm9rZS13aWR0aD0iMTIwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9nPjwvZz48L3N2Zz4=");
+}
+.monaco-workbench .part.titlebar .window-controls-container > .window-icon.window-max-restore::after {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNSAxNSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNy41IDcuNSkgc2NhbGUoMC43NSkgdHJhbnNsYXRlKC0zNS45OTY3IC0xNC45NzgpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLC0xMDkyLjY1MykiPjxnIHRyYW5zZm9ybT0ibWF0cml4KDAuMDIyMTE4MjUsMCwwLC0wLjAyMjExODI2LDI0LjcxODQ2NSwxMTE3LjE5NzMpIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgxLjA0NTMyNDQsMCwwLDEuMDM2NDU5Nyw1Ny40MzE1OTYsLTE2LjEzMDIwOSkiPjxwYXRoIGQ9Im0gMzE3LjM2MzUxLDY1MC4wMDExNyBoIDI2Ny4xOTkgYyAzNS41NzksMCA2NC42OTIsLTI5LjExMyA2NC42OTIsLTY0LjY5NSB2IC0yNjcuMTk2IHogbSAyMzIuMzI0LC00MzYuMjExIGggLTI2OC4yNTMgYyAtMzUuNTgzLDAgLTY0LjY5MiwyOS4xMDkgLTY0LjY5Miw2NC42OTEgdiAyNjguMjU0IGwgMzMyLjk0NSwtMzMyLjk0NSIgZmlsbD0iIzJlMmUyZSIvPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4=");
+}
+.monaco-workbench .part.titlebar .window-controls-container > .window-icon:hover::after,
+.monaco-workbench .part.titlebar .window-controls-container > .window-icon:active::after {
+  opacity: 1;
+}
+/* Unfocused window: the titlebar container is dimmed to 60%, so a lighter grey
+   here composites to the decoration's #2e2e2e against the #101010 titlebar. */
+.monaco-workbench .part.titlebar.inactive .window-controls-container > .window-icon {
+  background: #424242 !important;
+}
+.monaco-workbench .part.titlebar.inactive .window-controls-container > .window-icon::after {
+  opacity: 0 !important;
+}
