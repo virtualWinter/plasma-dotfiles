@@ -68,11 +68,11 @@ Item {
 
     property bool sideBarEnabled: false
     property int defaultWidth: widthFactor*4 + spacing*5
-    property int widthFactor: Kirigami.Units.gridUnit * 4
+    property int widthFactor: Kirigami.Units.gridUnit * 4 + Kirigami.Units.smallSpacing
     property int heightFactor: Kirigami.Units.gridUnit * 3
     property int footer_height: spacing + (notificationShelf.visible ? spacing + notificationShelf.height : 0)
     property var mainGridsFilled: []
-    property int spacing: 6
+    property int spacing: 2 * Kirigami.Units.smallSpacing
     property int factorX: spacing + widthFactor
     property int factorY: spacing + heightFactor
     property int rows: gridModel.count > 0 ? lastR() : 2
@@ -278,32 +278,21 @@ Item {
         x: root.spacing
         y: root.rows * root.factorY + root.spacing
         width: root.width - 2 * root.spacing
-        height: 18 + spacing + feedHeight
+        height: shelfHeader.implicitHeight + spacing + feedHeight
         readonly property int feedHeight: history.count ? Math.min(150, Math.ceil(feed.contentHeight) || 54) : 0
         spacing: 6
         RowLayout {
+            id: shelfHeader
             Layout.fillWidth: true
-            Layout.preferredHeight: 18
             PC.Label {
                 text: i18n("Notifications")
                 font.weight: Font.DemiBold
-                font.pixelSize: 11
-                opacity: 0.85
                 Layout.fillWidth: true
             }
-            Rectangle {
-                Layout.alignment: Qt.AlignVCenter
-                implicitWidth: Math.max(18, countLabel.implicitWidth + 8)
-                implicitHeight: 14
-                radius: 3
-                color: Qt.rgba(0, 0.59, 0.65, 0.22)
-                PC.Label {
-                    id: countLabel
-                    anchors.centerIn: parent
-                    text: String(history.count)
-                    font.pixelSize: 9
-                    color: "#4dd0e1"
-                }
+            PC.Label {
+                text: String(history.count)
+                font: Kirigami.Theme.smallFont
+                opacity: 0.75
             }
         }
         ListView {
@@ -324,9 +313,7 @@ Item {
                 width: ListView.view.width
                 height: content.implicitHeight + 16
                 radius: 3
-                color: "#1a1a1a"
-                border.width: 1
-                border.color: Qt.rgba(1, 1, 1, 0.06)
+                color: Kirigami.Theme.alternateBackgroundColor
                 RowLayout {
                     id: content
                     x: 9; y: 8
@@ -347,15 +334,14 @@ Item {
                             Layout.fillWidth: true
                             text: card.applicationName
                             textFormat: Text.PlainText
-                            font.pixelSize: 9
-                            opacity: 0.55
+                            font: Kirigami.Theme.smallFont
+                            opacity: 0.75
                             elide: Text.ElideRight
                         }
                         PC.Label {
                             Layout.fillWidth: true
                             text: card.summary
                             textFormat: Text.PlainText
-                            font.pixelSize: 11
                             font.weight: Font.DemiBold
                             elide: Text.ElideRight
                             maximumLineCount: 1
@@ -365,8 +351,8 @@ Item {
                             visible: card.body.length > 0
                             text: card.body.replace(/<[^>]*>/g, "")
                             textFormat: Text.PlainText
-                            font.pixelSize: 10
-                            opacity: 0.72
+                            font: Kirigami.Theme.smallFont
+                            opacity: 0.82
                             wrapMode: Text.Wrap
                             elide: Text.ElideRight
                             maximumLineCount: 2
