@@ -18,10 +18,10 @@ Item {
             width: parent.width
             height: parent.height
             title: i18n("Caffeine")
-            checked: inhibitionControl.hasInhibition
-            itemIcon: inhibitionControl.hasInhibition ? "caffeine-cup-full" : "caffeine-cup-empty"
+            checked: inhibitionControl.isManuallyInhibited
+            itemIcon: inhibitionControl.isManuallyInhibited ? "caffeine-cup-full" : "caffeine-cup-empty"
             onIconClicked: function() {
-                if (inhibitionControl.hasInhibition) {
+                if (inhibitionControl.isManuallyInhibited) {
                     inhibitionControl.uninhibit()
                 } else {
                     inhibitionControl.inhibit(i18n("Caffeine enabled from the control centre"))
