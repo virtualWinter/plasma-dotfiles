@@ -16,6 +16,16 @@ import "lib" as Lib
 Item {
     id:root
 
+    // Plasma's compact applet host adds a separator outside the popup content.
+    readonly property Item panelSeparator: parent?.children.find(child =>
+        child.imagePath === "widgets/line" && child.elementId === "horizontal-line") ?? null
+    Binding {
+        target: root.panelSeparator
+        property: "opacity"
+        value: 0
+        when: root.panelSeparator !== null
+    }
+
     property string code: ""
     property var control
 
