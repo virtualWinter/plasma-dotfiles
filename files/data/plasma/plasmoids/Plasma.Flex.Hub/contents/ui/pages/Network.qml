@@ -4,7 +4,6 @@ import QtQuick.Controls
 import "../components" as Components
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components 3.0 as PlasmaComponents3
-import org.kde.plasma.networkmanagement as PlasmaNM
 
 Item {
 
@@ -76,26 +75,6 @@ Item {
 
             }
 
-            // Airplane mode section
-            PlasmaComponents3.CheckBox {
-                id: airPlaneModeSwitchButton
-                width: 22
-                height: 22
-                property bool initialized: false
-
-                checked: PlasmaNM.Configuration.airplaneModeEnabled
-                icon.name: PlasmaNM.Configuration.airplaneModeEnabled ? "network-flightmode-on" : "network-flightmode-off"
-                visible: network.availableDevices.modemDeviceAvailable || network.availableDevices.wirelessDeviceAvailable
-                onToggled: {
-                    network.handler.enableAirplaneMode(checked);
-                    PlasmaNM.Configuration.airplaneModeEnabled = checked;
-                }
-
-                PlasmaComponents3.ToolTip {
-                    text: airPlaneModeSwitchButton.checked ? i18n("Disable airplane mode") : i18n("Enable airplane mode")
-                }
-
-            }
 
         }
         mainContent: Item {

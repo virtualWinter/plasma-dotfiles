@@ -42,15 +42,6 @@ ConnectivityCard {
             }
         }
         ToolButton {
-            text: i18n("Airplane mode")
-            checkable: true
-            checked: NM.Configuration.airplaneModeEnabled
-            onClicked: {
-                network.handler.enableAirplaneMode(checked)
-                NM.Configuration.airplaneModeEnabled = checked
-            }
-        }
-        ToolButton {
             text: i18n("Settings…")
             icon.name: "configure"
             onClicked: KCMLauncher.openSystemSettings("kcm_networkmanagement")
