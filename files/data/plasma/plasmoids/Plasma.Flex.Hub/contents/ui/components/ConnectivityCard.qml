@@ -12,6 +12,7 @@ Item {
     required property Component details
     property bool mouseAreaActive: false
     property bool devicesExpanded: false
+    readonly property int horizontalInset: 12
     readonly property int devicePanelHeight: panel.active ? panel.height + 16 : 0
     signal toggleDevices()
 
@@ -20,6 +21,8 @@ Item {
         anchors.top: parent.top
         width: parent.width
         height: parent.height - tile.devicePanelHeight
+        leftPadding: tile.horizontalInset
+        rightPadding: tile.horizontalInset
         enabled: tile.mouseAreaActive
         Accessible.name: tile.title + ", " + tile.statusText
         Accessible.expanded: tile.devicesExpanded
@@ -48,10 +51,10 @@ Item {
     }
     Loader {
         id: panel
-        x: 12
+        x: tile.horizontalInset
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 8
-        width: tile.width - 24
+        width: tile.width - 2 * tile.horizontalInset
         active: tile.devicesExpanded
         sourceComponent: tile.details
     }
