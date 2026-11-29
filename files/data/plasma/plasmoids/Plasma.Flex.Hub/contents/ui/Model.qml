@@ -35,4 +35,5 @@ ListModel {
     //ListElement { elementId: "item28"; name: "ForzeQuick-alt"; w: 2; h: 1; source: "components/weather1x2.qml"; isCustomControl: false }
     ListElement { elementId: "item29"; name: "Airplane mode"; w: 1; h: 1; source: "components/AirplaneMode.qml"; isCustomControl: false }
     ListElement { elementId: "item30"; name: "Keyboard backlight"; w: 1; h: 1; source: "components/KeyboardBacklight.qml"; isCustomControl: false }
+    ListElement { elementId: "item31"; name: "Power profile"; w: 1; h: 1; source: "components/PowerProfile.qml"; isCustomControl: false }
 }

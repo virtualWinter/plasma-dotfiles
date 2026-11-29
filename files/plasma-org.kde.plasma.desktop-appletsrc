@@ -118,7 +118,7 @@ popupWidth=318
 
 [Containments][27][Applets][53][Configuration][General]
 customCardColor=#1a1a1a
-elements=9,10,6,7,26,11,29,24,14,28
+elements=9,10,6,7,21,11,29,24,14,28,30
 opacityCardCustom=100
 radiusCardCustom=3
 selected_theme=Custom
@@ -127,8 +127,8 @@ sizeGeneralIcons=18
 sizeMarginlIcons=16
 usePlasmaColor=false
 usePlasmaDesing=false
-xElements=0,2,0,0,0,2,0,1,2,3
-yElements=0,0,1,2,3,3,4,4,4,4
+xElements=0,2,0,0,0,2,0,1,2,3,1
+yElements=0,0,1,2,3,3,4,4,4,4,3
 
 [Containments][27][Applets][7]
 activityId=@@ACTIVITY@@
