@@ -77,7 +77,28 @@ Item {
     property int factorY: spacing + heightFactor
     property int rows: gridModel.count > 0 ? lastR() : 2
     property int exedent: sideBarEnabled ? 2 : 0
-    property int heightF: (rows + exedent) * factorY + footer_height
+    property Item expandedVolume: null
+    readonly property int audioInset: audioShelf.active ? audioShelf.height + spacing : 0
+    property int heightF: (rows + exedent) * factorY + audioInset + footer_height
+
+    function insertionRow(row) {
+        // Keep multi-row tiles intact when the grid has a custom layout.
+        for (let boundary = row + 1; boundary < rows; ++boundary) {
+            let clear = true
+            for (let i = 0; i < gridModel.count; ++i) {
+                const tile = gridModel.get(i)
+                if (tile.y < boundary && tile.y + tile.h > boundary) {
+                    clear = false
+                    break
+                }
+            }
+            if (clear) return boundary
+        }
+        return rows
+    }
+
+    onVisibleChanged: if (!visible) expandedVolume = null
+    onPageChanged: expandedVolume = null
 
     property int generalMargin: 12
     property int miniIconsSize: 22
@@ -97,6 +118,7 @@ Item {
     //clip: true
 
     onSideBarEnabledChanged: {
+        expandedVolume = null
         console.log("change Enable sidebar")
         Layout.preferredWidth = sideBarEnabled ? (widthFactor * 8 + spacing * 11) : (widthFactor * 4 + spacing * 5);
         Layout.minimumWidth = sideBarEnabled ? (widthFactor * 8 + spacing * 11) : (widthFactor * 4 + spacing * 5);
@@ -276,7 +298,7 @@ Item {
         id: notificationShelf
         visible: root.page === "" && !root.sideBarEnabled && history.count > 0
         x: root.spacing
-        y: root.rows * root.factorY + root.spacing
+        y: root.rows * root.factorY + root.audioInset + root.spacing
         width: root.width - 2 * root.spacing
         height: shelfHeader.implicitHeight + spacing + feedHeight
         readonly property int feedHeight: history.count ? Math.min(150, Math.ceil(feed.contentHeight) || 54) : 0
@@ -393,16 +415,36 @@ Item {
     }
 
 
+    Loader {
+        id: audioShelf
+        readonly property int row: root.expandedVolume ? root.insertionRow(root.expandedVolume.gridRow) : -1
+        active: root.expandedVolume !== null
+        sourceComponent: Component { Components.AudioDevices {} }
+        x: root.spacing
+        y: row * root.factorY + root.spacing
+        width: root.defaultWidth - 2 * root.spacing
+    }
+
     Item {
         id: leftPanel
         visible: root.page === ""
         width: parent.width/2
-        height: rows * factorY
+        height: rows * factorY + root.audioInset
         //visible: false
         Repeater {
             model: gridModel
             delegate: Loader {
                 id: rect
+                readonly property int gridRow: model.y
+                y: gridRow * root.factorY + root.spacing
+                   + (audioShelf.active && gridRow >= audioShelf.row ? root.audioInset : 0)
+                Connections {
+                    target: rect.item
+                    ignoreUnknownSignals: true
+                    function onToggleDevices() {
+                        root.expandedVolume = root.expandedVolume === rect ? null : rect
+                    }
+                }
                 source:  model.isCustomControl ? undefined : model.source
                 sourceComponent: model.isCustomControl ? customControl : undefined
 
@@ -426,7 +468,9 @@ Item {
                     width = widthFactor * model.w + spacing * (model.w - 1);
                     height = heightFactor * model.h + spacing * (model.h - 1);
                     x = model.x * widthFactor + model.x*spacing + spacing;
-                    y = model.y * heightFactor + model.y*spacing + spacing;
+                    if (item && "devicesExpanded" in item) {
+                        item.devicesExpanded = Qt.binding(() => root.expandedVolume === rect)
+                    }
 
                 }
                 Kirigami.Icon {
