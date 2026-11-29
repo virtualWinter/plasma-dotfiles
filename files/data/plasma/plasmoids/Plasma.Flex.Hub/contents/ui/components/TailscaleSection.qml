@@ -50,6 +50,9 @@ Item {
                             label: p.tailnet === p.account ? p.account : p.tailnet + " · " + p.account
                         }))
                     } catch (error) { section.profileError = i18n("Could not read saved accounts.") }
+                } else if (source.startsWith("pkexec ") && data["exit code"] === 126) {
+                    // Cancelling the authorization dialog leaves the picker locked.
+                    section.needsAuth = true
                 } else if (/access denied|permission denied/i.test(data.stderr || "")) {
                     section.needsAuth = true
                 } else {
@@ -66,7 +69,7 @@ Item {
             }
         }
     }
-    onExpandedChanged: if (expanded) loadProfiles(false)
+    onExpandedChanged: if (!expanded) profileError = ""
     implicitHeight: column.implicitHeight + 12
     height: implicitHeight
 
@@ -103,12 +106,18 @@ Item {
             padding: 0
             implicitHeight: Math.max(32, contentItem.implicitHeight + 4)
             contentItem: RowLayout {
-                Kirigami.Icon {
-                    source: "network-vpn-symbolic"
-                    implicitWidth: 18
-                    implicitHeight: 18
-                    isMask: true
-                    color: section.online ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+                Grid {
+                    columns: 3
+                    spacing: 2
+                    Repeater {
+                        model: 9
+                        Rectangle {
+                            required property int index
+                            width: 4; height: 4; radius: 2
+                            color: Kirigami.Theme.textColor
+                            opacity: [3, 4, 5, 7].includes(index) ? 1 : 0.28
+                        }
+                    }
                 }
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -128,7 +137,7 @@ Item {
                     text: section.online ? i18n("Connected") : section.status?.BackendState === "Stopped"
                           ? i18n("Disconnected") : section.status?.BackendState || i18n("Unavailable")
                     font: Kirigami.Theme.smallFont
-                    color: section.online ? Kirigami.Theme.positiveTextColor : Kirigami.Theme.textColor
+                    opacity: 0.75
                 }
                 Kirigami.Icon { source: section.expanded ? "arrow-up" : "arrow-down"; implicitWidth: 16; implicitHeight: 16 }
             }
@@ -153,13 +162,27 @@ Item {
                 opacity: 0.8
             }
         }
-        Label {
-            visible: section.expanded && section.account !== ""
+        RowLayout {
+            visible: section.expanded
             Layout.fillWidth: true
-            text: i18n("Account: %1", section.account)
-            font: Kirigami.Theme.smallFont
-            wrapMode: Text.WrapAnywhere
-            textFormat: Text.PlainText
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 0
+                Label { text: i18n("Account"); font: Kirigami.Theme.smallFont; opacity: 0.7 }
+                Label {
+                    Layout.fillWidth: true
+                    text: section.account || i18n("Not signed in")
+                    textFormat: Text.PlainText
+                    wrapMode: Text.WrapAnywhere
+                }
+            }
+            ToolButton {
+                visible: !section.profiles.length
+                enabled: !section.busy
+                text: section.busy ? i18n("Loading…") : section.needsAuth ? i18n("Unlock…") : i18n("Switch…")
+                Accessible.name: i18n("Switch Tailscale account")
+                onClicked: section.loadProfiles(section.needsAuth)
+            }
         }
         ComboBox {
             Layout.fillWidth: true
@@ -170,13 +193,6 @@ Item {
             textRole: "label"
             currentIndex: section.profiles.findIndex(p => p.selected)
             onActivated: index => section.switchProfile(section.profiles[index])
-        }
-        ToolButton {
-            visible: section.expanded && section.needsAuth && !section.profiles.length
-            enabled: !section.busy
-            text: i18n("Unlock account switcher…")
-            icon.name: "object-locked"
-            onClicked: section.loadProfiles(true)
         }
         Label {
             visible: section.expanded && section.profileError !== ""
