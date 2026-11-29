@@ -7,9 +7,15 @@ ItemDelegate {
     id: choice
     required property bool selectedDevice
     required property string selectionText
+    property bool tintSelection: false
     Accessible.name: selectedDevice ? text + ", " + selectionText : text
     ToolTip.visible: hovered
     ToolTip.text: text
+    background: Rectangle {
+        radius: 3
+        color: choice.selectedDevice && choice.tintSelection ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+        opacity: choice.selectedDevice && choice.tintSelection ? 0.24 : choice.hovered || choice.visualFocus ? 0.09 : 0
+    }
     contentItem: RowLayout {
         Kirigami.Icon {
             visible: choice.icon.name !== ""
@@ -29,7 +35,7 @@ ItemDelegate {
             }
         }
         Kirigami.Icon {
-            visible: choice.selectedDevice
+            visible: choice.selectedDevice && !choice.tintSelection
             source: "dialog-ok-apply-symbolic"
             isMask: true
             color: "#0097a7"

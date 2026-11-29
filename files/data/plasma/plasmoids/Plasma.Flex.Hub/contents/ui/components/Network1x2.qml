@@ -20,13 +20,13 @@ ConnectivityCard {
             height: Math.min(contentHeight, 144)
             clip: true
             model: network.appletProxyModel
-            ScrollBar.vertical: ScrollBar {}
             delegate: DeviceChoice {
                 required property var model
                 width: ListView.view.width
                 text: model.Name
                 icon.name: model.ConnectionIcon
                 selectedDevice: model.ConnectionState === NM.Enums.Activated
+                tintSelection: true
                 selectionText: i18n("Connected")
                 enabled: selectedDevice || model.ConnectionState === NM.Enums.Deactivated
                 onClicked: {
