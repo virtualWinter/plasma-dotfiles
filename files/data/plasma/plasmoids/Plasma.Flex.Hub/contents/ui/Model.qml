@@ -33,5 +33,5 @@ ListModel {
     ListElement { elementId: "item28"; name: "User1x2"; w: 2; h: 1; source: "components/User1x2.qml"; isCustomControl: false }
     //ListElement { elementId: "item28"; name: "ForzeQuick-alt"; w: 4; h: 2; source: "components/weather2X4.qml"; isCustomControl: false }
     //ListElement { elementId: "item28"; name: "ForzeQuick-alt"; w: 2; h: 1; source: "components/weather1x2.qml"; isCustomControl: false }
-    ListElement { elementId: "item29"; name: "Airplane mode"; w: 4; h: 1; source: "components/AirplaneMode.qml"; isCustomControl: false }
+    ListElement { elementId: "item29"; name: "Airplane mode"; w: 1; h: 1; source: "components/AirplaneMode.qml"; isCustomControl: false }
 }
