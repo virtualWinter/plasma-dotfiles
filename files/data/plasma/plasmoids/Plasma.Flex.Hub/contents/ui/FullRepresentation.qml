@@ -402,7 +402,7 @@ Item {
     Item {
         id: leftPanel
         visible: root.page === ""
-        width: parent.width/2
+        width: root.defaultWidth
         height: rows * factorY + root.detailsHeight
         //visible: false
         Repeater {
@@ -446,18 +446,9 @@ Item {
                     if (item && "devicesExpanded" in item) {
                         item.devicesExpanded = Qt.binding(() => root.expandedTile === rect)
                     }
-                    if (item && "peerOffset" in item) {
-                        item.peerOffset = Qt.binding(() => {
-                            for (let i = 0; i < gridModel.count; ++i) {
-                                const peer = gridModel.get(i)
-                                if (peer.y === model.y && peer.w === model.w && peer.h === model.h
-                                    && Math.abs(peer.x - model.x) === model.w
-                                    && (peer.source === "components/Bluetooth1x2.qml" || peer.source === "components/Network1x2.qml")) {
-                                    return (peer.x - model.x) * root.factorX
-                                }
-                            }
-                            return 0
-                        })
+                    if (item && "drawerWidth" in item) {
+                        item.drawerWidth = Qt.binding(() => leftPanel.width - 2 * root.spacing)
+                        item.drawerX = Qt.binding(() => root.spacing - rect.x)
                     }
 
                 }

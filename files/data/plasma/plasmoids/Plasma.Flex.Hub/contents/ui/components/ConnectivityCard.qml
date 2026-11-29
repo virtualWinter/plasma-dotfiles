@@ -12,7 +12,8 @@ Item {
     required property Component details
     property bool mouseAreaActive: false
     property bool devicesExpanded: false
-    property real peerOffset: 0
+    property real drawerWidth: width
+    property real drawerX: 0
     readonly property int devicePanelHeight: panel.active ? panel.height + 16 : 0
     signal toggleDevices()
 
@@ -22,9 +23,9 @@ Item {
     }
     Lib.Card {
         visible: tile.devicesExpanded
-        x: Math.min(0, tile.peerOffset)
+        x: tile.drawerX
         y: tile.height - tile.devicePanelHeight
-        width: tile.width + Math.abs(tile.peerOffset)
+        width: tile.drawerWidth
         height: tile.devicePanelHeight
     }
     ToolButton {
@@ -59,10 +60,10 @@ Item {
     }
     Loader {
         id: panel
-        x: Math.min(0, tile.peerOffset) + 12
+        x: tile.drawerX + 12
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 8
-        width: tile.width + Math.abs(tile.peerOffset) - 24
+        width: tile.drawerWidth - 24
         active: tile.devicesExpanded
         sourceComponent: tile.details
     }
