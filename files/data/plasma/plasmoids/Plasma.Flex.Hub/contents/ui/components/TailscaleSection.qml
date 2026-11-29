@@ -101,7 +101,7 @@ Item {
             onClicked: section.expanded = !section.expanded
             background: null
             padding: 0
-            implicitHeight: 32
+            implicitHeight: Math.max(32, contentItem.implicitHeight + 4)
             contentItem: RowLayout {
                 Kirigami.Icon {
                     source: "network-vpn-symbolic"
@@ -110,26 +110,53 @@ Item {
                     isMask: true
                     color: section.online ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
                 }
-                Label { text: i18n("Tailscale"); Layout.fillWidth: true }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 0
+                    Label { text: i18n("Tailscale"); font.weight: Font.DemiBold }
+                    Label {
+                        visible: section.tailnet !== ""
+                        Layout.fillWidth: true
+                        text: section.tailnet
+                        textFormat: Text.PlainText
+                        elide: Text.ElideRight
+                        opacity: 0.75
+                        font: Kirigami.Theme.smallFont
+                    }
+                }
                 Label {
                     text: section.online ? i18n("Connected") : section.status?.BackendState === "Stopped"
                           ? i18n("Disconnected") : section.status?.BackendState || i18n("Unavailable")
                     font: Kirigami.Theme.smallFont
+                    color: section.online ? Kirigami.Theme.positiveTextColor : Kirigami.Theme.textColor
                 }
                 Kirigami.Icon { source: section.expanded ? "arrow-up" : "arrow-down"; implicitWidth: 16; implicitHeight: 16 }
             }
         }
-        Label {
-            visible: section.expanded && section.tailnet !== ""
+        RowLayout {
+            visible: section.online
             Layout.fillWidth: true
-            text: i18n("Tailnet: %1", section.tailnet)
-            wrapMode: Text.WrapAnywhere
-            textFormat: Text.PlainText
+            ToolButton {
+                visible: section.address !== ""
+                text: section.address
+                icon.name: "edit-copy"
+                icon.width: 14
+                icon.height: 14
+                font: Kirigami.Theme.smallFont
+                Accessible.name: i18n("Copy Tailscale address: %1", section.address)
+                onClicked: clipboard.content = section.address
+            }
+            Item { Layout.fillWidth: true }
+            Label {
+                text: i18n("%1/%2 peers online", section.peers.filter(p => p.Online).length, section.peers.length)
+                font: Kirigami.Theme.smallFont
+                opacity: 0.8
+            }
         }
         Label {
             visible: section.expanded && section.account !== ""
             Layout.fillWidth: true
-            text: section.account
+            text: i18n("Account: %1", section.account)
             font: Kirigami.Theme.smallFont
             wrapMode: Text.WrapAnywhere
             textFormat: Text.PlainText
@@ -156,17 +183,6 @@ Item {
             text: section.profileError
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
-        }
-        ToolButton {
-            visible: section.expanded && section.online && section.address !== ""
-            text: section.address
-            icon.name: "edit-copy"
-            Accessible.name: i18n("Copy Tailscale address")
-            onClicked: clipboard.content = section.address
-        }
-        Label {
-            visible: section.expanded && section.online
-            text: i18n("Devices online: %1 of %2", section.peers.filter(p => p.Online).length, section.peers.length)
         }
     }
 }
