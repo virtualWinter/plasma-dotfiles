@@ -115,7 +115,7 @@ Item {
                         anchors.centerIn: parent
                         width: 18
                         height: 18
-                        source: "network-vpn-symbolic"
+                        source: Qt.resolvedUrl("../../images/tailscale.svg")
                         isMask: true
                         color: section.online ? "white" : Kirigami.Theme.textColor
                     }
