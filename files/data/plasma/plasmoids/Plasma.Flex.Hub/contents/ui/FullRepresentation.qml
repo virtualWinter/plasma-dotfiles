@@ -77,12 +77,12 @@ Item {
     property int factorY: spacing + heightFactor
     property int rows: gridModel.count > 0 ? lastR() : 2
     property int exedent: sideBarEnabled ? 2 : 0
-    property Item expandedVolume: null
-    readonly property int audioInset: expandedVolume && expandedVolume.item ? expandedVolume.item.devicePanelHeight : 0
-    property int heightF: (rows + exedent) * factorY + audioInset + footer_height
+    property Item expandedTile: null
+    readonly property int detailsHeight: expandedTile && expandedTile.item ? expandedTile.item.devicePanelHeight : 0
+    property int heightF: (rows + exedent) * factorY + detailsHeight + footer_height
 
-    onVisibleChanged: if (!visible) expandedVolume = null
-    onPageChanged: expandedVolume = null
+    onVisibleChanged: if (!visible) expandedTile = null
+    onPageChanged: expandedTile = null
 
     property int generalMargin: 12
     property int miniIconsSize: 22
@@ -102,7 +102,7 @@ Item {
     //clip: true
 
     onSideBarEnabledChanged: {
-        expandedVolume = null
+        expandedTile = null
         console.log("change Enable sidebar")
         Layout.preferredWidth = sideBarEnabled ? (widthFactor * 8 + spacing * 11) : (widthFactor * 4 + spacing * 5);
         Layout.minimumWidth = sideBarEnabled ? (widthFactor * 8 + spacing * 11) : (widthFactor * 4 + spacing * 5);
@@ -282,7 +282,7 @@ Item {
         id: notificationShelf
         visible: root.page === "" && !root.sideBarEnabled && history.count > 0
         x: root.spacing
-        y: root.rows * root.factorY + root.audioInset + root.spacing
+        y: root.rows * root.factorY + root.detailsHeight + root.spacing
         width: root.width - 2 * root.spacing
         height: shelfHeader.implicitHeight + spacing + feedHeight
         readonly property int feedHeight: history.count ? Math.min(150, Math.ceil(feed.contentHeight) || 54) : 0
@@ -403,7 +403,7 @@ Item {
         id: leftPanel
         visible: root.page === ""
         width: parent.width/2
-        height: rows * factorY + root.audioInset
+        height: rows * factorY + root.detailsHeight
         //visible: false
         Repeater {
             model: gridModel
@@ -411,14 +411,14 @@ Item {
                 id: rect
                 readonly property int gridRow: model.y
                 height: root.heightFactor * model.h + root.spacing * (model.h - 1)
-                        + (root.expandedVolume === rect ? root.audioInset : 0)
+                        + (root.expandedTile === rect ? root.detailsHeight : 0)
                 y: gridRow * root.factorY + root.spacing
-                   + (root.expandedVolume && gridRow > root.expandedVolume.gridRow ? root.audioInset : 0)
+                   + (root.expandedTile && gridRow > root.expandedTile.gridRow ? root.detailsHeight : 0)
                 Connections {
                     target: rect.item
                     ignoreUnknownSignals: true
                     function onToggleDevices() {
-                        root.expandedVolume = root.expandedVolume === rect ? null : rect
+                        root.expandedTile = root.expandedTile === rect ? null : rect
                     }
                 }
                 source:  model.isCustomControl ? undefined : model.source
@@ -444,7 +444,7 @@ Item {
                     width = widthFactor * model.w + spacing * (model.w - 1);
                     x = model.x * widthFactor + model.x*spacing + spacing;
                     if (item && "devicesExpanded" in item) {
-                        item.devicesExpanded = Qt.binding(() => root.expandedVolume === rect)
+                        item.devicesExpanded = Qt.binding(() => root.expandedTile === rect)
                     }
 
                 }
