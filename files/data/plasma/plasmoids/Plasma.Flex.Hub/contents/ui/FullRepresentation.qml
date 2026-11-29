@@ -78,24 +78,8 @@ Item {
     property int rows: gridModel.count > 0 ? lastR() : 2
     property int exedent: sideBarEnabled ? 2 : 0
     property Item expandedVolume: null
-    readonly property int audioInset: audioShelf.active ? audioShelf.height + spacing : 0
+    readonly property int audioInset: expandedVolume && expandedVolume.item ? expandedVolume.item.devicePanelHeight : 0
     property int heightF: (rows + exedent) * factorY + audioInset + footer_height
-
-    function insertionRow(row) {
-        // Keep multi-row tiles intact when the grid has a custom layout.
-        for (let boundary = row + 1; boundary < rows; ++boundary) {
-            let clear = true
-            for (let i = 0; i < gridModel.count; ++i) {
-                const tile = gridModel.get(i)
-                if (tile.y < boundary && tile.y + tile.h > boundary) {
-                    clear = false
-                    break
-                }
-            }
-            if (clear) return boundary
-        }
-        return rows
-    }
 
     onVisibleChanged: if (!visible) expandedVolume = null
     onPageChanged: expandedVolume = null
@@ -415,16 +399,6 @@ Item {
     }
 
 
-    Loader {
-        id: audioShelf
-        readonly property int row: root.expandedVolume ? root.insertionRow(root.expandedVolume.gridRow) : -1
-        active: root.expandedVolume !== null
-        sourceComponent: Component { Components.AudioDevices {} }
-        x: root.spacing
-        y: row * root.factorY + root.spacing
-        width: root.defaultWidth - 2 * root.spacing
-    }
-
     Item {
         id: leftPanel
         visible: root.page === ""
@@ -436,8 +410,10 @@ Item {
             delegate: Loader {
                 id: rect
                 readonly property int gridRow: model.y
+                height: root.heightFactor * model.h + root.spacing * (model.h - 1)
+                        + (root.expandedVolume === rect ? root.audioInset : 0)
                 y: gridRow * root.factorY + root.spacing
-                   + (audioShelf.active && gridRow >= audioShelf.row ? root.audioInset : 0)
+                   + (root.expandedVolume && gridRow > root.expandedVolume.gridRow ? root.audioInset : 0)
                 Connections {
                     target: rect.item
                     ignoreUnknownSignals: true
@@ -466,7 +442,6 @@ Item {
                         item.idSensor = Plasmoid.configuration.customControlIdSensor[ind]
                     }
                     width = widthFactor * model.w + spacing * (model.w - 1);
-                    height = heightFactor * model.h + spacing * (model.h - 1);
                     x = model.x * widthFactor + model.x*spacing + spacing;
                     if (item && "devicesExpanded" in item) {
                         item.devicesExpanded = Qt.binding(() => root.expandedVolume === rect)

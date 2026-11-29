@@ -7,6 +7,7 @@ import "../lib" as Lib
 Item {
     id: volumeTile
     property bool devicesExpanded: false
+    readonly property int devicePanelHeight: devices.active ? devices.height + 12 : 0
     signal toggleDevices()
     property bool mouseAreaActive:  false
     Lib.Card {
@@ -17,7 +18,8 @@ Item {
             id: vol
         }
         Column {
-            anchors.centerIn: parent
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: (parent.height - volumeTile.devicePanelHeight - height) / 2
             width: parent.width - 24
             spacing: 5
 
@@ -74,7 +76,15 @@ Item {
                 }
             }
         }
-
+        Loader {
+            id: devices
+            active: volumeTile.devicesExpanded
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 12
+            width: parent.width - 24
+            sourceComponent: Component { AudioDevices {} }
+        }
     }
 
 }
