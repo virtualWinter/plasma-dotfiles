@@ -70,7 +70,7 @@ Item {
         }
     }
     onExpandedChanged: if (!expanded) profileError = ""
-    implicitHeight: column.implicitHeight + 12
+    implicitHeight: column.implicitHeight + (expanded ? 8 : 0)
     height: implicitHeight
 
     Lib.Executor {
@@ -94,7 +94,6 @@ Item {
     ColumnLayout {
         id: column
         x: 12
-        y: 6
         width: parent.width - 24
         spacing: 4
         ToolButton {
@@ -104,46 +103,52 @@ Item {
             onClicked: section.expanded = !section.expanded
             background: null
             padding: 0
-            implicitHeight: Math.max(32, contentItem.implicitHeight + 4)
+            implicitHeight: Kirigami.Units.gridUnit * 3
             contentItem: RowLayout {
-                Grid {
-                    columns: 3
-                    spacing: 2
-                    Repeater {
-                        model: 9
-                        Rectangle {
-                            required property int index
-                            width: 4; height: 4; radius: 2
-                            color: Kirigami.Theme.textColor
-                            opacity: [3, 4, 5, 7].includes(index) ? 1 : 0.28
-                        }
+                spacing: Kirigami.Units.smallSpacing
+                Rectangle {
+                    implicitWidth: 28
+                    implicitHeight: 28
+                    radius: width / 2
+                    color: section.online ? "#007681" : Kirigami.Theme.alternateBackgroundColor
+                    Kirigami.Icon {
+                        anchors.centerIn: parent
+                        width: 18
+                        height: 18
+                        source: "network-vpn-symbolic"
+                        isMask: true
+                        color: section.online ? "white" : Kirigami.Theme.textColor
                     }
                 }
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 0
-                    Label { text: i18n("Tailscale"); font.weight: Font.DemiBold }
+                    Label { text: i18n("Tailscale") }
                     Label {
-                        visible: section.tailnet !== ""
                         Layout.fillWidth: true
-                        text: section.tailnet
+                        text: section.online ? section.tailnet || i18n("Connected")
+                              : section.status?.BackendState === "Stopped" ? i18n("Disconnected")
+                              : section.status?.BackendState || i18n("Unavailable")
                         textFormat: Text.PlainText
                         elide: Text.ElideRight
                         opacity: 0.75
                         font: Kirigami.Theme.smallFont
                     }
                 }
-                Label {
-                    text: section.online ? i18n("Connected") : section.status?.BackendState === "Stopped"
-                          ? i18n("Disconnected") : section.status?.BackendState || i18n("Unavailable")
-                    font: Kirigami.Theme.smallFont
-                    opacity: 0.75
+                Item {
+                    implicitWidth: 24
+                    implicitHeight: 24
+                    Kirigami.Icon {
+                        anchors.centerIn: parent
+                        width: 16
+                        height: 16
+                        source: section.expanded ? "arrow-up" : "arrow-down"
+                    }
                 }
-                Kirigami.Icon { source: section.expanded ? "arrow-up" : "arrow-down"; implicitWidth: 16; implicitHeight: 16 }
             }
         }
         RowLayout {
-            visible: section.online
+            visible: section.expanded && section.online
             Layout.fillWidth: true
             ToolButton {
                 visible: section.address !== ""
