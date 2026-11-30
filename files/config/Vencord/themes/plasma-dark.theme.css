@@ -567,7 +567,7 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 
 /* In DMs, dock the existing conversation toolbar in the window decoration.
    Keep the two-row layout when there isn't room for search and the call buttons. */
-@media (min-width: 760px) {
+@media (min-width: 1000px) {
   .platform-linux #app-mount:has([class*="privateChannels_"]):has([class*="bar_"] [class*="winButtons_"]) {
     &:has([class*="chat_"] > [class*="subtitleContainer_"] [class*="toolbar_"]) {
       [class*="bar_"]:has(> [class*="trailing_"] [class*="winButtons_"]) {
@@ -576,12 +576,15 @@ html.platform-linux, .platform-linux body, body.platform-linux {
       [class*="bar_"]:has([class*="winButtons_"]) > [class*="title_"] {
         visibility: hidden;
       }
+      [class*="chat_"]:has(> [class*="subtitleContainer_"]) {
+        anchor-name: --dm-chat;
+      }
       [class*="chat_"] > [class*="subtitleContainer_"] {
         position: fixed;
         position-anchor: --dm-titlebar;
         top: anchor(top);
         height: anchor-size(height);
-        left: calc(anchor(left) + 112px);
+        left: anchor(--dm-chat left);
         right: calc(anchor(right) + 112px);
         z-index: 20;
         display: flex;
@@ -598,42 +601,18 @@ html.platform-linux, .platform-linux body, body.platform-linux {
         box-shadow: none;
         border: 0;
       }
-      /* Equal outer tracks center the DM identity on the window itself. */
-      [class*="subtitleContainer_"] :has(> [class*="children_"] + [class*="toolbar_"]) {
-        display: grid;
-        grid-template-columns: 1fr minmax(0, max-content) 1fr;
-        align-items: center;
-        column-gap: 8px;
-      }
-      [class*="subtitleContainer_"] [class*="children_"]:has(+ [class*="toolbar_"]) {
-        grid-column: 2;
-        max-width: clamp(100px, calc(100vw - 700px), 360px);
-        min-width: 0;
-        overflow: hidden;
-      }
-      [class*="subtitleContainer_"] [class*="toolbar_"] {
-        grid-column: 3;
-        justify-self: end;
-      }
-      /* Keep the native search input focusable behind the magnifying glass. */
-      [class*="subtitleContainer_"] [class*="toolbar_"] [class*="searchBar_"]:not(:focus-within):not(:has([data-text="true"], input:not(:placeholder-shown))) {
-        position: relative;
-        width: 24px;
-        min-width: 24px;
+      /* Collapse only the idle search surface. Hover or keyboard focus restores
+         Discord's own editor, sizing and hit targets, including its clear button. */
+      [class*="subtitleContainer_"] [class*="search_"]:not(:hover):not(:focus-within):not(:has([data-text="true"])) [class*="searchBar_"] {
+        box-sizing: border-box;
+        inline-size: 24px !important;
+        min-inline-size: 0;
         padding: 0;
         background: transparent;
         border-color: transparent;
-        cursor: text;
-        [class*="DraftEditor-root"] {
-          position: absolute;
-          inset: 0;
-          opacity: 0;
-          z-index: 1;
-        }
-        [class*="icon_"] { margin-inline: auto; }
-      }
-      [class*="subtitleContainer_"] [class*="searchBar_"]:focus-within {
-        width: clamp(120px, 15vw, 220px);
+        overflow: hidden;
+        justify-content: flex-end;
+        & > :not(:last-child) { flex: 0 1 0; min-width: 0; overflow: hidden; }
       }
       [class*="subtitleContainer_"] :is([class*="toolbar_"], button, a, [role="button"], input) {
         -webkit-app-region: no-drag;
