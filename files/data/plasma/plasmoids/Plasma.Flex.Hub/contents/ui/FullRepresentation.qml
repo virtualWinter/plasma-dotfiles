@@ -299,25 +299,53 @@ Item {
         sortOrder: Qt.DescendingOrder
         groupMode: NM.Notifications.GroupDisabled
     }
+    Lib.Executor {
+        id: uptime
+        command: "cat /proc/uptime"
+        readonly property string caption: {
+            const seconds = Number.parseFloat(value)
+            if (!Number.isFinite(seconds) || seconds < 0) return ""
+            const minutes = Math.floor(seconds / 60)
+            const hours = Math.floor(minutes / 60)
+            if (hours >= 24) return i18n("Up %1d %2h", Math.floor(hours / 24), hours % 24)
+            if (hours > 0) return i18n("Up %1h %2m", hours, minutes % 60)
+            return i18n("Up %1m", minutes)
+        }
+    }
+    Timer {
+        running: root.hubOpen && root.page === "" && !root.sideBarEnabled
+        interval: 60000
+        triggeredOnStart: true
+        repeat: true
+        onTriggered: uptime.execute()
+    }
     ColumnLayout {
         id: notificationShelf
-        visible: root.page === "" && !root.sideBarEnabled && history.count > 0
+        visible: root.page === "" && !root.sideBarEnabled && (history.count > 0 || uptime.caption !== "")
         x: root.spacing
         y: tailscale.y + root.tailscaleInset
         width: root.width - 2 * root.spacing
-        height: shelfHeader.implicitHeight + spacing + feedHeight
+        height: shelfHeader.implicitHeight + (history.count ? spacing + feedHeight : 0)
         readonly property int feedHeight: history.count ? Math.min(150, Math.ceil(feed.contentHeight) || 54) : 0
         spacing: 6
         RowLayout {
             id: shelfHeader
             Layout.fillWidth: true
             PC.Label {
+                visible: history.count > 0
                 text: i18n("Notifications")
                 font.weight: Font.DemiBold
-                Layout.fillWidth: true
             }
             PC.Label {
+                visible: history.count > 0
                 text: String(history.count)
+                font: Kirigami.Theme.smallFont
+                opacity: 0.75
+            }
+            Item { Layout.fillWidth: true }
+            PC.Label {
+                text: uptime.caption
+                Accessible.name: i18n("System uptime: %1", uptime.caption)
                 font: Kirigami.Theme.smallFont
                 opacity: 0.75
             }
