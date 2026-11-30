@@ -6,10 +6,9 @@ import org.kde.kquickcontrolsaddons as KQuickControlsAddons
 import org.kde.plasma.plasma5support as Plasma5Support
 import "../lib" as Lib
 
-Item {
+ConnectivityCard {
     id: section
     property bool monitor: false
-    property bool expanded: false
     property var status: null
     readonly property bool online: status?.BackendState === "Running"
     readonly property var peers: Object.values(status?.Peer || {})
@@ -24,11 +23,11 @@ Item {
     property string profileError: ""
     readonly property string listCommand: "tailscale switch --list --json"
 
-    function toggleConnection() {
+    function setConnection(enable) {
         if (busy || (!online && status?.BackendState !== "Stopped")) return
         busy = true
         connectionError = ""
-        connectionCommand = online ? "tailscale down" : "tailscale up --timeout=20s"
+        connectionCommand = enable ? "tailscale up --timeout=20s" : "tailscale down"
         profileCommands.connectSource(connectionCommand)
     }
 
@@ -93,8 +92,20 @@ Item {
             }
         }
     }
-    onExpandedChanged: if (!expanded) profileError = ""
-    implicitHeight: column.implicitHeight + (expanded ? 8 : 0)
+    title: i18n("Tailscale")
+    statusText: connectionCommand !== "" ? (online ? i18n("Disconnecting…") : i18n("Connecting…"))
+                : online ? tailnet || i18n("Connected")
+                : status?.BackendState === "Stopped" ? i18n("Disconnected")
+                : status?.BackendState || i18n("Unavailable")
+    iconName: Qt.resolvedUrl("../../images/tailscale.svg")
+    mouseAreaActive: monitor
+    radioOn: online
+    radioAvailable: !busy && (online || status?.BackendState === "Stopped")
+    onSetRadio: enable => setConnection(enable)
+    onToggleDevices: devicesExpanded = !devicesExpanded
+    onDevicesExpandedChanged: if (!devicesExpanded) profileError = ""
+    onConnectionErrorChanged: if (connectionError && monitor) devicesExpanded = true
+    implicitHeight: Kirigami.Units.gridUnit * 3 + devicePanelHeight
     height: implicitHeight
 
     Lib.Executor {
@@ -112,85 +123,19 @@ Item {
         triggeredOnStart: true
         onTriggered: query.execute()
     }
-    onMonitorChanged: if (!monitor) expanded = false
+    onMonitorChanged: if (!monitor) devicesExpanded = false
     KQuickControlsAddons.Clipboard { id: clipboard }
-    Lib.Card { anchors.fill: parent }
-    ColumnLayout {
-        id: column
-        x: 12
-        width: parent.width - 24
+    details: ColumnLayout {
         spacing: 4
-        ToolButton {
-            Layout.fillWidth: true
-            Accessible.name: i18n("Tailscale details")
-            Accessible.expanded: section.expanded
-            onClicked: section.expanded = !section.expanded
-            background: null
-            padding: 0
-            implicitHeight: Kirigami.Units.gridUnit * 3
-            contentItem: RowLayout {
-                spacing: Kirigami.Units.smallSpacing
-                Rectangle {
-                    implicitWidth: 28
-                    implicitHeight: 28
-                    radius: width / 2
-                    color: section.online ? "#007681" : Kirigami.Theme.alternateBackgroundColor
-                    Kirigami.Icon {
-                        anchors.centerIn: parent
-                        width: 18
-                        height: 18
-                        source: Qt.resolvedUrl("../../images/tailscale.svg")
-                        isMask: true
-                        color: section.online ? "white" : Kirigami.Theme.textColor
-                    }
-                }
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    spacing: 0
-                    Label { text: i18n("Tailscale") }
-                    Label {
-                        Layout.fillWidth: true
-                        text: section.online ? section.tailnet || i18n("Connected")
-                              : section.status?.BackendState === "Stopped" ? i18n("Disconnected")
-                              : section.status?.BackendState || i18n("Unavailable")
-                        textFormat: Text.PlainText
-                        elide: Text.ElideRight
-                        opacity: 0.75
-                        font: Kirigami.Theme.smallFont
-                    }
-                }
-                Item {
-                    implicitWidth: 24
-                    implicitHeight: 24
-                    Kirigami.Icon {
-                        anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        source: section.expanded ? "arrow-up" : "arrow-down"
-                    }
-                }
-            }
-        }
-        RowLayout {
-            visible: section.expanded && (section.online || section.status?.BackendState === "Stopped" || section.connectionCommand !== "")
-            Layout.fillWidth: true
-            Label { text: i18n("Connection"); Layout.fillWidth: true }
-            Button {
-                enabled: !section.busy
-                text: section.connectionCommand !== "" ? i18n("Working…")
-                      : section.online ? i18n("Disconnect") : i18n("Connect")
-                onClicked: section.toggleConnection()
-            }
-        }
         Label {
-            visible: section.expanded && section.connectionError !== ""
+            visible: section.connectionError !== ""
             Layout.fillWidth: true
             text: section.connectionError
             textFormat: Text.PlainText
             wrapMode: Text.WrapAnywhere
         }
         RowLayout {
-            visible: section.expanded && section.online
+            visible: section.online
             Layout.fillWidth: true
             ToolButton {
                 visible: section.address !== ""
@@ -210,7 +155,6 @@ Item {
             }
         }
         RowLayout {
-            visible: section.expanded
             Layout.fillWidth: true
             ColumnLayout {
                 Layout.fillWidth: true
@@ -233,7 +177,7 @@ Item {
         }
         ComboBox {
             Layout.fillWidth: true
-            visible: section.expanded && section.profiles.length > 0
+            visible: section.profiles.length > 0
             enabled: !section.busy && section.profiles.length > 1
             Accessible.name: i18n("Switch saved Tailscale account")
             model: section.profiles
@@ -242,7 +186,7 @@ Item {
             onActivated: index => section.switchProfile(section.profiles[index])
         }
         Label {
-            visible: section.expanded && section.profileError !== ""
+            visible: section.profileError !== ""
             text: section.profileError
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
