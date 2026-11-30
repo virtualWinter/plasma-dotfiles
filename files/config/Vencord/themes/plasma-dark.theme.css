@@ -621,9 +621,20 @@ html.platform-linux, .platform-linux body, body.platform-linux {
         justify-content: flex-end;
         & > :not(:last-child) { flex: 0 1 0; min-width: 0; overflow: hidden; }
       }
+      /* Reveal the field toward the right without animating the toolbar's hitboxes. */
+      @media (prefers-reduced-motion: no-preference) {
+        [class*="subtitleContainer_"] [class*="search_"]:is(:hover, :focus-within) [class*="searchBar_"]:not(:has([class*="searchBar_"])) {
+          animation: pl-dm-search-open 160ms ease-out;
+        }
+      }
       [class*="subtitleContainer_"] :is([class*="toolbar_"], button, a, [role="button"], input) {
         -webkit-app-region: no-drag;
       }
     }
   }
+}
+
+@keyframes pl-dm-search-open {
+  from { clip-path: inset(0 max(0px, calc(100% - 24px)) 0 0); }
+  to { clip-path: inset(0); }
 }
