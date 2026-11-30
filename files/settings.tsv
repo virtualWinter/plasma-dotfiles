@@ -89,7 +89,7 @@ kdeglobals	Colors:Window	ForegroundNormal	223,223,223
 kdeglobals	Colors:Window	ForegroundPositive	76,175,80
 kdeglobals	Colors:Window	ForegroundVisited	173,101,175
 kdeglobals	General	ColorScheme	MateriaDarkGraphite
-kdeglobals	Icons	Theme	BigSur-black-dark
+kdeglobals	Icons	Theme	Reversal-black-dark
 kdeglobals	KDE	contrast	4
 kdeglobals	KDE	frameContrast	0.2
 kdeglobals	WM	activeBackground	39,39,39
