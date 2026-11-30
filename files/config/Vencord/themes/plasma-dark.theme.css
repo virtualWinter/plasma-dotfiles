@@ -299,7 +299,7 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 /* Let the input surface define the composer, including while typing. */
 #app-mount [class*="form_"]:has([class*="channelBottomBarArea_"]) {
   padding-inline: 8px;
-  padding-bottom: 4px;
+  padding-bottom: 8px;
 }
 
 #app-mount [class*="channelBottomBarArea_"] [class*="channelTextArea_"]:has(> [class*="scrollableContainer_"]) {
@@ -310,6 +310,15 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 
 #app-mount [class*="channelBottomBarArea_"] [class*="attachWrapper_"] {
   padding-block: 10px;
+}
+
+/* Mirror the attachment button's inset now that Emoji is the last action. */
+#app-mount [class*="channelTextArea_"] [class*="inner_"]:has(> [class*="buttons_"]) {
+  padding-inline-end: 8px;
+}
+#app-mount [class*="channelTextArea_"] [class*="inner_"] > [class*="buttons_"] {
+  margin-inline-end: 0;
+  padding-inline-end: 0;
 }
 
 #app-mount [class*="channelTextArea_"] {
