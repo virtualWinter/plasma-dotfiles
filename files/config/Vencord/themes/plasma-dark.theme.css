@@ -564,3 +564,43 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 [class*="page_"] > [class*="container_"] > [class*="container_"] {
   background: var(--pl-view) !important;
 }
+
+/* In DMs, dock the existing conversation toolbar in the window decoration.
+   Keep the two-row layout when there isn't room for search and the call buttons. */
+@media (min-width: 760px) {
+  .platform-linux #app-mount:has([class*="privateChannels_"]):has([class*="bar_"] [class*="winButtons_"]) {
+    &:has([class*="chat_"] > [class*="subtitleContainer_"] [class*="toolbar_"]) {
+      [class*="bar_"]:has(> [class*="trailing_"] [class*="winButtons_"]) {
+        anchor-name: --dm-titlebar;
+      }
+      [class*="bar_"]:has([class*="winButtons_"]) > [class*="title_"] {
+        visibility: hidden;
+      }
+      [class*="chat_"] > [class*="subtitleContainer_"] {
+        position: fixed;
+        position-anchor: --dm-titlebar;
+        top: anchor(top);
+        height: anchor-size(height);
+        left: calc(anchor(left) + 84px);
+        right: calc(anchor(right) + 112px);
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        background: var(--pl-window);
+        -webkit-app-region: drag;
+      }
+      [class*="chat_"] > [class*="subtitleContainer_"] > :has([class*="toolbar_"]) {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        min-height: 0;
+        background: transparent !important;
+        box-shadow: none;
+        border: 0;
+      }
+      [class*="subtitleContainer_"] :is([class*="toolbar_"], button, a, [role="button"], input) {
+        -webkit-app-region: no-drag;
+      }
+    }
+  }
+}
