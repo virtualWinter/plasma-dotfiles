@@ -299,7 +299,7 @@ html.platform-linux, .platform-linux body, body.platform-linux {
 /* Let the input surface define the composer, including while typing. */
 #app-mount [class*="form_"]:has([class*="channelBottomBarArea_"]) {
   padding-inline: 8px;
-  padding-bottom: 8px;
+  padding-bottom: 4px;
 }
 
 #app-mount [class*="channelBottomBarArea_"] [class*="channelTextArea_"]:has(> [class*="scrollableContainer_"]) {
@@ -312,13 +312,11 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   padding-block: 10px;
 }
 
-/* Mirror the attachment button's inset now that Emoji is the last action. */
-#app-mount [class*="channelTextArea_"] [class*="inner_"]:has(> [class*="buttons_"]) {
-  padding-inline-end: 8px;
-}
-#app-mount [class*="channelTextArea_"] [class*="inner_"] > [class*="buttons_"] {
-  margin-inline-end: 0;
-  padding-inline-end: 0;
+/* Align the smiley itself, rather than the action strip (which can retain
+   empty wrappers). Keep room for its hit target and leave multiline height alone. */
+#app-mount [class*="channelTextArea_"] :is(button, [role="button"])[aria-label*="emoji" i] {
+  position: relative;
+  inset-inline-start: 11px;
 }
 
 #app-mount [class*="channelTextArea_"] {
