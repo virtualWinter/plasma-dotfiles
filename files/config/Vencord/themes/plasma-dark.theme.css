@@ -569,17 +569,17 @@ html.platform-linux, .platform-linux body, body.platform-linux {
    Keep the two-row layout when there isn't room for search and the call buttons. */
 @media (min-width: 1000px) {
   .platform-linux #app-mount:has([class*="bar_"] [class*="winButtons_"]) {
-    &:has([class*="chat_"] > :is([class*="subtitleContainer_"], section[class*="title_"]) [class*="toolbar_"]) {
+    &:has([class*="chat_"] > :has(> [class*="toolbar_"]) [class*="toolbar_"]) {
       [class*="bar_"]:has(> [class*="trailing_"] [class*="winButtons_"]) {
         anchor-name: --chat-titlebar;
       }
       [class*="bar_"]:has([class*="winButtons_"]) > [class*="title_"] {
         visibility: hidden;
       }
-      [class*="chat_"]:has(> :is([class*="subtitleContainer_"], section[class*="title_"]) [class*="toolbar_"]) {
+      [class*="chat_"]:has(> :has(> [class*="toolbar_"])) {
         anchor-name: --chat-pane;
       }
-      [class*="chat_"] > :is([class*="subtitleContainer_"], section[class*="title_"]):has([class*="toolbar_"]) {
+      [class*="chat_"] > :has(> [class*="toolbar_"]) {
         position: fixed;
         position-anchor: --chat-titlebar;
         top: anchor(top);
@@ -592,7 +592,7 @@ html.platform-linux, .platform-linux body, body.platform-linux {
         background: var(--pl-window);
         -webkit-app-region: drag;
       }
-      [class*="chat_"] > [class*="subtitleContainer_"] > :has([class*="toolbar_"]) {
+      [class*="chat_"] > :has(> [class*="toolbar_"]) > :has([class*="toolbar_"]) {
         flex: 1;
         min-width: 0;
         height: 100%;
@@ -603,7 +603,7 @@ html.platform-linux, .platform-linux body, body.platform-linux {
       }
       /* Drive the reserved slot and the input with one animated width. The
          toolbar's right edge stays put, so the magnifier stays under the pointer. */
-      :is([class*="subtitleContainer_"], section[class*="title_"]) [class*="toolbar_"] {
+      [class*="chat_"] > :has(> [class*="toolbar_"]) [class*="toolbar_"] {
         --pl-search-width: 24px;
         &:has([class*="search_"]:is(:hover, :focus-within), [class*="search_"] [data-text="true"]) {
           --pl-search-width: clamp(140px, 16vw, 240px);
@@ -612,19 +612,19 @@ html.platform-linux, .platform-linux body, body.platform-linux {
           transition: --pl-search-width 160ms ease-out;
         }
       }
-      :is([class*="subtitleContainer_"], section[class*="title_"]) :is([class*="searchBar_"], [class*="search_"]):has([class*="searchBar_"]) {
+      [class*="chat_"] > :has(> [class*="toolbar_"]) :is([class*="searchBar_"], [class*="search_"]):has([class*="searchBar_"]) {
         --custom-search-bar-width: var(--pl-search-width);
         flex: 0 0 var(--pl-search-width);
         width: var(--pl-search-width);
         min-width: var(--pl-search-width);
         max-width: var(--pl-search-width);
       }
-      :is([class*="subtitleContainer_"], section[class*="title_"]) [class*="search_"] [class*="searchBar_"] {
+      [class*="chat_"] > :has(> [class*="toolbar_"]) [class*="search_"] [class*="searchBar_"] {
         box-sizing: border-box;
         inline-size: 100%;
         min-inline-size: 0;
       }
-      :is([class*="subtitleContainer_"], section[class*="title_"]) [class*="search_"]:not(:hover):not(:focus-within):not(:has([data-text="true"])) [class*="searchBar_"] {
+      [class*="chat_"] > :has(> [class*="toolbar_"]) [class*="search_"]:not(:hover):not(:focus-within):not(:has([data-text="true"])) [class*="searchBar_"] {
         padding: 0;
         background: transparent;
         border-color: transparent;
@@ -632,7 +632,7 @@ html.platform-linux, .platform-linux body, body.platform-linux {
         justify-content: flex-end;
         & > :not(:last-child) { flex: 0 1 0; min-width: 0; overflow: hidden; }
       }
-      :is([class*="subtitleContainer_"], section[class*="title_"]) :is([class*="toolbar_"], button, a, [role="button"], input) {
+      [class*="chat_"] > :has(> [class*="toolbar_"]) :is([class*="toolbar_"], button, a, [role="button"], input) {
         -webkit-app-region: no-drag;
       }
     }
