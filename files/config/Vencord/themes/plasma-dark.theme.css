@@ -601,31 +601,36 @@ html.platform-linux, .platform-linux body, body.platform-linux {
         box-shadow: none;
         border: 0;
       }
-      /* Discord reserves a separate 240px flex slot around the search field.
-         Collapse the slot as well as the field, keeping both right-aligned. */
-      [class*="subtitleContainer_"] :is([class*="searchBar_"], [class*="search_"]):has([class*="searchBar_"]):not(:hover):not(:focus-within):not(:has([data-text="true"])) {
-        --custom-search-bar-width: 24px;
-        flex: 0 0 24px;
-        width: 24px;
-        min-width: 24px;
-        max-width: 24px;
+      /* Drive the reserved slot and the input with one animated width. The
+         toolbar's right edge stays put, so the magnifier stays under the pointer. */
+      [class*="subtitleContainer_"] [class*="toolbar_"] {
+        --pl-search-width: 24px;
+        &:has([class*="search_"]:is(:hover, :focus-within), [class*="search_"] [data-text="true"]) {
+          --pl-search-width: clamp(140px, 16vw, 240px);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          transition: --pl-search-width 160ms ease-out;
+        }
+      }
+      [class*="subtitleContainer_"] :is([class*="searchBar_"], [class*="search_"]):has([class*="searchBar_"]) {
+        --custom-search-bar-width: var(--pl-search-width);
+        flex: 0 0 var(--pl-search-width);
+        width: var(--pl-search-width);
+        min-width: var(--pl-search-width);
+        max-width: var(--pl-search-width);
+      }
+      [class*="subtitleContainer_"] [class*="search_"] [class*="searchBar_"] {
+        box-sizing: border-box;
+        inline-size: 100%;
+        min-inline-size: 0;
       }
       [class*="subtitleContainer_"] [class*="search_"]:not(:hover):not(:focus-within):not(:has([data-text="true"])) [class*="searchBar_"] {
-        box-sizing: border-box;
-        inline-size: 24px !important;
-        min-inline-size: 0;
         padding: 0;
         background: transparent;
         border-color: transparent;
         overflow: hidden;
         justify-content: flex-end;
         & > :not(:last-child) { flex: 0 1 0; min-width: 0; overflow: hidden; }
-      }
-      /* Reveal the field toward the right without animating the toolbar's hitboxes. */
-      @media (prefers-reduced-motion: no-preference) {
-        [class*="subtitleContainer_"] [class*="search_"]:is(:hover, :focus-within) [class*="searchBar_"]:not(:has([class*="searchBar_"])) {
-          animation: pl-dm-search-open 160ms ease-out;
-        }
       }
       [class*="subtitleContainer_"] :is([class*="toolbar_"], button, a, [role="button"], input) {
         -webkit-app-region: no-drag;
@@ -634,7 +639,8 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   }
 }
 
-@keyframes pl-dm-search-open {
-  from { clip-path: inset(0 max(0px, calc(100% - 24px)) 0 0); }
-  to { clip-path: inset(0); }
+@property --pl-search-width {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 24px;
 }
