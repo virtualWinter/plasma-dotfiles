@@ -601,8 +601,15 @@ html.platform-linux, .platform-linux body, body.platform-linux {
         box-shadow: none;
         border: 0;
       }
-      /* Collapse only the idle search surface. Hover or keyboard focus restores
-         Discord's own editor, sizing and hit targets, including its clear button. */
+      /* Discord reserves a separate 240px flex slot around the search field.
+         Collapse the slot as well as the field, keeping both right-aligned. */
+      [class*="subtitleContainer_"] :is([class*="searchBar_"], [class*="search_"]):has([class*="searchBar_"]):not(:hover):not(:focus-within):not(:has([data-text="true"])) {
+        --custom-search-bar-width: 24px;
+        flex: 0 0 24px;
+        width: 24px;
+        min-width: 24px;
+        max-width: 24px;
+      }
       [class*="subtitleContainer_"] [class*="search_"]:not(:hover):not(:focus-within):not(:has([data-text="true"])) [class*="searchBar_"] {
         box-sizing: border-box;
         inline-size: 24px !important;
