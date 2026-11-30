@@ -22,11 +22,11 @@ body:has(.monaco-workbench:not(.fullscreen):not(.maximized)) {
 .monaco-workbench .part.titlebar .titlebar-container:has(.window-controls-container .window-icon) {
   position: relative;
   box-sizing: border-box;
-  padding-inline: 81px 6px;
+  padding-inline: 77px 6px;
 }
 .monaco-workbench .part.titlebar .titlebar-container .window-controls-container:has(.window-icon) {
   position: absolute;
-  inset: 0 auto 0 10px;
+  inset: 0 auto 0 8px;
   width: 61px !important;
   display: flex;
   align-items: center;
