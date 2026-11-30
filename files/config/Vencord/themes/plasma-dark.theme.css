@@ -585,7 +585,9 @@ html.platform-linux, .platform-linux body, body.platform-linux {
         top: anchor(top);
         height: anchor-size(height);
         left: anchor(--chat-pane left);
-        right: calc(anchor(right) + 112px);
+        /* Clear the titlebar's own Inbox and Help buttons (two 32px targets
+           plus the bar's 8px inset) so the chat toolbar lines up with them. */
+        right: calc(anchor(right) + 72px);
         z-index: 20;
         display: flex;
         align-items: center;
