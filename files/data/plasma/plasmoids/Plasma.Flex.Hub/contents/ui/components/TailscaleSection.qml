@@ -19,8 +19,18 @@ Item {
     property var profiles: []
     property bool needsAuth: false
     property bool busy: false
+    property string connectionCommand: ""
+    property string connectionError: ""
     property string profileError: ""
     readonly property string listCommand: "tailscale switch --list --json"
+
+    function toggleConnection() {
+        if (busy || (!online && status?.BackendState !== "Stopped")) return
+        busy = true
+        connectionError = ""
+        connectionCommand = online ? "tailscale down" : "tailscale up --timeout=20s"
+        profileCommands.connectSource(connectionCommand)
+    }
 
     function loadProfiles(authorize) {
         if (busy) return
@@ -40,6 +50,20 @@ Item {
         connectedSources: []
         onNewData: (source, data) => {
             disconnectSource(source)
+            if (section.connectionCommand !== "") {
+                const failed = data["exit code"] !== 0
+                if (failed && !source.startsWith("pkexec ") &&
+                    /access denied|permission denied|operation not permitted/i.test(data.stderr || "")) {
+                    connectSource("pkexec " + section.connectionCommand)
+                    return
+                }
+                if (failed && !(source.startsWith("pkexec ") && data["exit code"] === 126))
+                    section.connectionError = (data.stderr || "").trim() || i18n("Could not change the Tailscale connection.")
+                section.connectionCommand = ""
+                section.busy = false
+                query.execute()
+                return
+            }
             section.busy = false
             if (source.endsWith(section.listCommand)) {
                 section.profiles = []
@@ -148,6 +172,24 @@ Item {
             }
         }
         RowLayout {
+            visible: section.expanded && (section.online || section.status?.BackendState === "Stopped" || section.connectionCommand !== "")
+            Layout.fillWidth: true
+            Label { text: i18n("Connection"); Layout.fillWidth: true }
+            Button {
+                enabled: !section.busy
+                text: section.connectionCommand !== "" ? i18n("Working…")
+                      : section.online ? i18n("Disconnect") : i18n("Connect")
+                onClicked: section.toggleConnection()
+            }
+        }
+        Label {
+            visible: section.expanded && section.connectionError !== ""
+            Layout.fillWidth: true
+            text: section.connectionError
+            textFormat: Text.PlainText
+            wrapMode: Text.WrapAnywhere
+        }
+        RowLayout {
             visible: section.expanded && section.online
             Layout.fillWidth: true
             ToolButton {
@@ -184,7 +226,7 @@ Item {
             ToolButton {
                 visible: !section.profiles.length
                 enabled: !section.busy
-                text: section.busy ? i18n("Loading…") : section.needsAuth ? i18n("Unlock…") : i18n("Switch…")
+                text: section.busy && !section.connectionCommand ? i18n("Loading…") : section.needsAuth ? i18n("Unlock…") : i18n("Switch…")
                 Accessible.name: i18n("Switch Tailscale account")
                 onClicked: section.loadProfiles(section.needsAuth)
             }
