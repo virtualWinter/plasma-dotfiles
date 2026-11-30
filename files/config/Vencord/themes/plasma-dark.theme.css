@@ -277,6 +277,17 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   background-color: var(--control-primary-background-hover) !important;
 }
 
+/* Hide the Nitro gift and Apps launcher in the message composer. */
+:is([class*="channelTextArea_"], [class*="channelBottomBarArea_"]) :is(
+  button[aria-label*="gift" i],
+  [role="button"][aria-label*="gift" i],
+  [class*="channelAppLauncher_"],
+  [aria-label="Apps" i],
+  [aria-label="Open App Launcher" i]
+) {
+  display: none !important;
+}
+
 /* Let the input surface define the composer, including while typing. */
 #app-mount [class*="form_"]:has([class*="channelBottomBarArea_"]) {
   padding-inline: 8px;
