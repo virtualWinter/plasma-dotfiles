@@ -119,9 +119,9 @@ zen-workspace {
   align-items: center !important;
 }
 
-#zen-sidebar-top-buttons .titlebar-buttonbox {
-  position: relative;
-  top: -5px;
+/* Move the shared toolbar row so navigation and window controls stay level. */
+#zen-sidebar-top-buttons:has(.titlebar-buttonbox) {
+  translate: 0 -5px;
 }
 
 .titlebar-button {
