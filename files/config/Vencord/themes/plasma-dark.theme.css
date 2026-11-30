@@ -277,6 +277,14 @@ html.platform-linux, .platform-linux body, body.platform-linux {
   background-color: var(--control-primary-background-hover) !important;
 }
 
+/* Keep Emoji as the single entry point to the GIF, sticker and emoji picker. */
+[class*="channelTextArea_"] :is(button, [role="button"]):is(
+  [aria-label*="GIF" i]:not([aria-label*="gift" i]),
+  [aria-label*="sticker" i]
+) {
+  display: none !important;
+}
+
 /* Hide the Nitro gift and Apps launcher in the message composer. */
 :is([class*="channelTextArea_"], [class*="channelBottomBarArea_"]) :is(
   button[aria-label*="gift" i],
